@@ -204,6 +204,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            z-index: 2;
         }
 
         /* COIN COUNTER */
@@ -221,6 +222,11 @@
                 0 5px 12px rgba(21, 73, 130, 0.20),
                 inset 0 2px 5px rgba(255, 255, 255, 0.95),
                 inset 0 -2px 4px rgba(93, 162, 218, 0.17);
+            transition: transform 0.12s ease;
+        }
+
+        .idiomquest-coin-pill:active {
+            transform: scale(0.93);
         }
 
         .idiomquest-coin-pill::after {
@@ -257,6 +263,7 @@
 
         /* SETTINGS */
         .idiomquest-settings-btn {
+            position: relative;
             width: clamp(44px, 5.8vw, 62px);
             height: clamp(44px, 5.8vw, 62px);
             border-radius: 50%;
@@ -270,20 +277,26 @@
                 0 5px 13px rgba(20, 73, 130, 0.20),
                 inset 0 2px 5px rgba(255, 255, 255, 0.95),
                 inset 0 -2px 4px rgba(75, 151, 214, 0.22);
-            cursor: default;
-            pointer-events: none;
+            cursor: pointer;
+            transition: transform 0.12s ease;
         }
 
         .idiomquest-settings-btn::after {
             content: "";
             position: absolute;
-            width: calc(clamp(44px, 5.8vw, 62px) - 10px);
-            height: calc(clamp(44px, 5.8vw, 62px) - 10px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            inset: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.78);
             border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .idiomquest-settings-btn:active {
+            transform: scale(0.93);
         }
 
         .idiomquest-settings-btn svg {
+            position: relative;
+            z-index: 1;
             width: 58%;
             height: 58%;
             fill: #0753a5;
@@ -365,89 +378,14 @@
         }
 
         .idiomquest-play-btn:active {
-            transform: translateX(-50%) scale(0.96);
+            transform: translateX(-50%) scale(0.93);
             filter: brightness(0.96);
-        }
-
-        /* DAILY CHALLENGE */
-        .idiomquest-daily-btn {
-            position: absolute;
-            top: 77.3%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 47.5%;
-            max-width: 475px;
-            height: clamp(44px, 5.8vw, 62px);
-            border-radius: 999px;
-            border: 2px solid #78c9f5;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(225, 242, 255, 0.84));
-            color: #0750a0;
-            font-size: clamp(0.72rem, 1.9vw, 1.15rem);
-            font-weight: 900;
-            letter-spacing: 0.03em;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(6px, 1vw, 12px);
-            padding: 0 14px;
-            white-space: nowrap;
-            box-shadow:
-                0 5px 12px rgba(14, 75, 132, 0.17),
-                inset 0 2px 5px rgba(255, 255, 255, 0.95),
-                inset 0 -2px 4px rgba(100, 174, 224, 0.18);
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .idiomquest-daily-btn::after {
-            content: "";
-            position: absolute;
-            inset: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.82);
-            border-radius: 999px;
-            pointer-events: none;
-        }
-
-        .idiomquest-daily-btn:active {
-            transform: translateX(-50%) scale(0.96);
-        }
-
-        .idiomquest-daily-btn svg {
-            width: clamp(17px, 2.4vw, 26px);
-            height: clamp(17px, 2.4vw, 26px);
-            fill: #0753a5;
-            flex-shrink: 0;
-        }
-
-        .idiomquest-daily-btn span:not(.idiomquest-alert-dot) {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* DAILY NOTIFICATION */
-        .idiomquest-alert-dot {
-            position: absolute;
-            top: clamp(-9px, -1.1vw, -12px);
-            right: clamp(-3px, 0.2vw, 4px);
-            width: clamp(20px, 2.8vw, 30px);
-            height: clamp(20px, 2.8vw, 30px);
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 25%, #ff7468, #ed302b 70%);
-            border: 2px solid #fff;
-            color: #fff;
-            font-size: clamp(0.76rem, 1.6vw, 1.05rem);
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 7px rgba(0, 0, 0, 0.25);
-            z-index: 3;
         }
 
         /* BOTTOM BUTTONS */
         .idiomquest-bottom-icons {
             position: absolute;
-            top: 85.8%;
+            top: 79.4%;
             left: 50%;
             transform: translateX(-50%);
             width: 48.5%;
@@ -462,21 +400,107 @@
             width: clamp(48px, 6.4vw, 68px);
             height: clamp(48px, 6.4vw, 68px);
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.98);
-            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(224, 243, 255, 0.91) 65%, rgba(165, 216, 250, 0.84));
-            color: #0752a4;
+            border: 2px solid #9ce2ff;
+            background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
+            color: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             box-shadow:
-                0 6px 14px rgba(15, 70, 125, 0.20),
+                0 7px 15px rgba(11, 66, 125, 0.28),
+                0 0 8px rgba(105, 210, 255, 0.75),
+                inset 0 3px 5px rgba(255, 255, 255, 0.72),
+                inset 0 -5px 8px rgba(0, 34, 105, 0.30);
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.12s ease;
+            overflow: hidden;
+        }
+
+        .idiomquest-circle-btn::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            pointer-events: none;
+        }
+
+        .idiomquest-circle-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12%;
+            width: 76%;
+            height: 45%;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .idiomquest-circle-btn:active {
+            transform: scale(0.93);
+            filter: brightness(0.96);
+        }
+
+        .idiomquest-circle-btn svg {
+            position: relative;
+            z-index: 1;
+            width: 52%;
+            height: 52%;
+            fill: #fff;
+            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.18));
+        }
+
+        /* SETTINGS SCREEN */
+        .idiomquest-settings-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: max(18px, calc(env(safe-area-inset-top) + 12px)) 20px max(26px, calc(env(safe-area-inset-bottom) + 18px));
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease-in-out;
+            z-index: 6;
+        }
+
+        .idiomquest-settings-layer.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .idiomquest-settings-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .idiomquest-close-btn {
+            position: relative;
+            width: clamp(44px, 5.8vw, 62px);
+            height: clamp(44px, 5.8vw, 62px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.98);
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(222, 242, 255, 0.90) 65%, rgba(166, 215, 248, 0.85));
+            color: var(--deep-blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 5px 13px rgba(20, 73, 130, 0.20),
                 inset 0 2px 5px rgba(255, 255, 255, 0.95),
-                inset 0 -3px 5px rgba(65, 145, 210, 0.19);
+                inset 0 -2px 4px rgba(75, 151, 214, 0.22);
             cursor: pointer;
             transition: transform 0.12s ease;
         }
 
-        .idiomquest-circle-btn::after {
+        .idiomquest-close-btn::after {
             content: "";
             position: absolute;
             inset: 4px;
@@ -485,23 +509,285 @@
             pointer-events: none;
         }
 
-        .idiomquest-circle-btn:active {
+        .idiomquest-close-btn:active {
             transform: scale(0.93);
         }
 
-        .idiomquest-circle-btn svg {
+        .idiomquest-close-btn svg {
             position: relative;
             z-index: 1;
-            width: 52%;
-            height: 52%;
+            width: 46%;
+            height: 46%;
+            stroke: #0753a5;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+        }
+
+        .idiomquest-settings-center {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -12px;
+        }
+
+        .idiomquest-settings-heading {
+            color: #0751a4;
+            font-size: clamp(1.7rem, 4.8vw, 2.35rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            margin-bottom: clamp(20px, 3.6vh, 30px);
+            text-shadow:
+                0 2px 2px rgba(255, 255, 255, 0.75),
+                0 4px 8px rgba(32, 91, 154, 0.14);
+        }
+
+        .idiomquest-audio-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: clamp(28px, 8vw, 44px);
+            margin-bottom: clamp(22px, 4vh, 34px);
+        }
+
+        .idiomquest-audio-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .idiomquest-audio-orb {
+            position: relative;
+            width: clamp(78px, 18vw, 96px);
+            height: clamp(78px, 18vw, 96px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.98);
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(224, 243, 255, 0.91) 65%, rgba(165, 216, 250, 0.84));
+            box-shadow:
+                0 6px 14px rgba(15, 70, 125, 0.20),
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
+                inset 0 -3px 5px rgba(65, 145, 210, 0.19);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .idiomquest-audio-orb::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .idiomquest-audio-orb:active {
+            transform: scale(0.93);
+        }
+
+        .idiomquest-audio-orb.is-on {
+            background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
+            border-color: #9ce2ff;
+            box-shadow:
+                0 7px 15px rgba(11, 66, 125, 0.28),
+                0 0 8px rgba(105, 210, 255, 0.75),
+                inset 0 3px 5px rgba(255, 255, 255, 0.72),
+                inset 0 -5px 8px rgba(0, 34, 105, 0.30);
+        }
+
+        .idiomquest-audio-orb svg {
+            position: relative;
+            z-index: 1;
+            width: 44%;
+            height: 44%;
             fill: #0753a5;
             filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.65));
+            transition: fill 0.2s ease;
+        }
+
+        .idiomquest-audio-orb.is-on svg {
+            fill: #ffffff;
+            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.22));
+        }
+
+        .idiomquest-audio-slash {
+            position: absolute;
+            z-index: 2;
+            width: 48%;
+            height: 4.5px;
+            border-radius: 999px;
+            background: #0753a5;
+            transform: rotate(40deg);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.18s ease;
+        }
+
+        .idiomquest-audio-orb.is-on .idiomquest-audio-slash {
+            opacity: 0;
+        }
+
+        .idiomquest-audio-label {
+            color: #0751a4;
+            font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+        }
+
+        .idiomquest-settings-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .idiomquest-settings-card {
+            position: relative;
+            width: 100%;
+            min-height: 70px;
+            border-radius: 999px;
+            border: 2px solid #78c9f5;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(225, 242, 255, 0.84));
+            box-shadow:
+                0 5px 12px rgba(14, 75, 132, 0.17),
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
+                inset 0 -2px 4px rgba(100, 174, 224, 0.18);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .idiomquest-settings-card::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .idiomquest-settings-card:active {
+            transform: scale(0.93);
+        }
+
+        .idiomquest-card-icon {
+            position: relative;
+            z-index: 1;
+            width: 30px;
+            height: 30px;
+            fill: #0753a5;
+            flex-shrink: 0;
+            display: block;
+            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.65));
+        }
+
+        .idiomquest-card-divider {
+            position: relative;
+            z-index: 1;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(7, 83, 165, 0.15) 0%, rgba(7, 83, 165, 0.65) 50%, rgba(7, 83, 165, 0.15) 100%);
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .idiomquest-card-text {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .idiomquest-card-title {
+            color: #0750a0;
+            font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .idiomquest-card-sub {
+            color: #168bea;
+            font-size: clamp(0.88rem, 2.3vw, 1.02rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .idiomquest-card-chevron {
+            position: relative;
+            z-index: 1;
+            width: 22px;
+            height: 22px;
+            stroke: #0750a0;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .idiomquest-settings-footer {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .idiomquest-footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .idiomquest-footer-btn {
+            background: none;
+            border: none;
+            color: #0750a0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 2px 4px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+            transition: opacity 0.14s ease, transform 0.12s ease;
+        }
+
+        .idiomquest-footer-btn:active {
+            opacity: 0.65;
+            transform: scale(0.93);
+        }
+
+        .idiomquest-footer-sep {
+            color: #0750a0;
+            font-size: 0.95rem;
+            font-weight: 800;
+            user-select: none;
         }
 
         /* SMALL SCREEN ADJUSTMENTS */
         @media (max-width: 360px) {
-            .idiomquest-top-bar { left: 14px; right: 14px; }
-            .idiomquest-daily-btn { width: 58%; padding: 0 8px; }
+            .idiomquest-top-bar,
+            .idiomquest-settings-top-row { padding-left: 0; padding-right: 0; }
             .idiomquest-bottom-icons { width: 57%; }
             .idiomquest-play-btn { width: 58%; }
             .idiomquest-title-line--top { font-size: clamp(1.9rem, 7.6vw, 2.35rem); }
@@ -511,8 +797,11 @@
         @media (max-height: 650px) {
             .idiomquest-title-stack { top: 30%; }
             .idiomquest-play-btn { top: 67%; }
-            .idiomquest-daily-btn { top: 77%; }
-            .idiomquest-bottom-icons { top: 86%; }
+            .idiomquest-bottom-icons { top: 78.5%; }
+            .idiomquest-settings-heading { font-size: 1.65rem; margin-bottom: 16px; }
+            .idiomquest-audio-orb { width: 76px; height: 76px; }
+            .idiomquest-audio-row { gap: 28px; margin-bottom: 20px; }
+            .idiomquest-settings-card { min-height: 60px; padding: 10px 16px; }
         }
     </style>
 </head>
@@ -549,7 +838,7 @@
                     <span class="idiomquest-coin-value" id="idiomQuestCoinCount">1200</span>
                 </div>
 
-                <button type="button" class="idiomquest-settings-btn" id="idiomQuestSettingsBtn" aria-label="Settings" aria-disabled="true" disabled>
+                <button type="button" class="idiomquest-settings-btn" id="idiomQuestSettingsBtn" aria-label="Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58ZM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6Z"/>
                     </svg>
@@ -568,15 +857,6 @@
                     <path d="M7 4.5c0-.8.9-1.3 1.6-.9l12 7.5a1.1 1.1 0 0 1 0 1.8l-12 7.5c-.7.4-1.6-.1-1.6-.9v-15Z"/>
                 </svg>
                 <span>PLAY</span>
-            </button>
-
-            <!-- DAILY CHALLENGE -->
-            <button type="button" class="idiomquest-daily-btn" id="idiomQuestDailyBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10ZM5 8V6h14v2H5Zm2 4h3v3H7v-3Zm4 0h3v3h-3v-3Zm4 0h3v3h-3v-3Z"/>
-                </svg>
-                <span>DAILY CHALLENGE</span>
-                <span class="idiomquest-alert-dot" aria-hidden="true">!</span>
             </button>
 
             <!-- BOTTOM ICONS -->
@@ -600,6 +880,91 @@
                         <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25Z"/>
                     </svg>
                 </button>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div class="idiomquest-settings-layer" id="idiomQuestSettingsLayer">
+            <div class="idiomquest-settings-top-row">
+                <div class="idiomquest-coin-pill" id="idiomQuestSettingsCoinPill" aria-label="Coins">
+                    <img src="./assets/coin.webp" alt="" class="idiomquest-coin-img" aria-hidden="true">
+                    <span class="idiomquest-coin-value" id="idiomQuestSettingsCoinCount">1200</span>
+                </div>
+
+                <button type="button" class="idiomquest-close-btn" id="idiomQuestCloseSettingsBtn" aria-label="Close Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="idiomquest-settings-center">
+                <div class="idiomquest-settings-heading">SETTINGS</div>
+
+                <div class="idiomquest-audio-row">
+                    <div class="idiomquest-audio-item">
+                        <button type="button" class="idiomquest-audio-orb" id="idiomQuestMusicBtn" aria-label="Music" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.6 17.5c0-1.93 1.7-3.45 3.8-3.45 1.15 0 2.18.45 2.85 1.16V4.2h1.6c.4 1.6 1.5 2.7 3.3 3.2.7.2 1.1.8 1.1 1.5v1.6c0 .6-.5 1-1.1.8-1.4-.4-2.5-1-3.3-1.8v7.15c0 1.93-1.7 3.45-3.8 3.45h-.9c-2.1 0-3.8-1.52-3.8-3.45Z"/>
+                            </svg>
+                            <span class="idiomquest-audio-slash" aria-hidden="true"></span>
+                        </button>
+                        <span class="idiomquest-audio-label">MUSIC</span>
+                    </div>
+
+                    <div class="idiomquest-audio-item">
+                        <button type="button" class="idiomquest-audio-orb is-on" id="idiomQuestSoundBtn" aria-label="Sound" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4.5 9.6v4.8h3.4l4.6 4.2V5.4L7.9 9.6H4.5Zm11.7-1.4a1.1 1.1 0 0 1 1.55.1 5.6 5.6 0 0 1 0 7.4 1.1 1.1 0 1 1-1.65-1.45 3.4 3.4 0 0 0 0-4.5 1.1 1.1 0 0 1 .1-1.55Zm2.8-2.4a1.1 1.1 0 0 1 1.55.08 9 9 0 0 1 0 12.24 1.1 1.1 0 0 1-1.63-1.47 6.8 6.8 0 0 0 0-9.3 1.1 1.1 0 0 1 .08-1.55Z"/>
+                            </svg>
+                            <span class="idiomquest-audio-slash" aria-hidden="true"></span>
+                        </button>
+                        <span class="idiomquest-audio-label">SOUND</span>
+                    </div>
+                </div>
+
+                <div class="idiomquest-settings-stack">
+                    <div class="idiomquest-settings-card" id="idiomQuestLanguageCard" data-option="language">
+                        <svg class="idiomquest-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.2" fill="none" stroke="#0753a5" stroke-width="2.1"/>
+                            <ellipse cx="12" cy="12" rx="4.4" ry="9.2" fill="none" stroke="#0753a5" stroke-width="2.1"/>
+                            <line x1="3.1" y1="9.2" x2="20.9" y2="9.2" stroke="#0753a5" stroke-width="2.1"/>
+                            <line x1="3.1" y1="14.8" x2="20.9" y2="14.8" stroke="#0753a5" stroke-width="2.1"/>
+                        </svg>
+                        <div class="idiomquest-card-divider"></div>
+                        <div class="idiomquest-card-text">
+                            <div class="idiomquest-card-title">Language</div>
+                            <div class="idiomquest-card-sub" id="idiomQuestLanguageValue">English</div>
+                        </div>
+                        <svg class="idiomquest-card-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                    </div>
+
+                    <div class="idiomquest-settings-card" id="idiomQuestHelpCard" data-option="help">
+                        <svg class="idiomquest-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5"/>
+                            <path d="M9.35 9.15a2.75 2.75 0 0 1 5.3.9c0 1.85-2.65 2.15-2.65 4.15" fill="none" stroke="#ffffff" stroke-width="2.35" stroke-linecap="round"/>
+                            <circle cx="12" cy="17.2" r="1.3" fill="#ffffff"/>
+                        </svg>
+                        <div class="idiomquest-card-divider"></div>
+                        <div class="idiomquest-card-text">
+                            <div class="idiomquest-card-title">Help</div>
+                        </div>
+                        <svg class="idiomquest-card-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="idiomquest-settings-footer">
+                <div class="idiomquest-footer-links">
+                    <button type="button" class="idiomquest-footer-btn" data-footer="delete-account">Delete Account</button>
+                    <span class="idiomquest-footer-sep" aria-hidden="true">|</span>
+                    <button type="button" class="idiomquest-footer-btn" data-footer="privacy-data">Privacy &amp; Data</button>
+                </div>
             </div>
         </div>
     </div>
