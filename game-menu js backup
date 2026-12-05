@@ -64,7 +64,7 @@ function startIdiomQuestLoadingBar() {
     const dotsTimer = setInterval(() => {
         dots = (dots % 3) + 1;
         if (textEl) {
-            textEl.textContent = 'Loading' + '.'.repeat(dots);
+            textEl.textContent = 'LOADING' + '.'.repeat(dots);
         }
     }, 380);
 
