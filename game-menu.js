@@ -1,4 +1,3 @@
-
 const IDIOM_QUEST_STORAGE_KEY = 'idiomquest_save_v1';
 
 const idiomQuestDefaultState = {
