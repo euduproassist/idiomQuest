@@ -2,7 +2,7 @@ const IDIOM_QUEST_STORAGE_KEY = 'idiomquest_save_v1';
 
 const idiomQuestDefaultState = {
     coins: 1200,
-    musicEnabled: false,
+    musicEnabled: true,
     soundEnabled: true,
     language: 'English'
 };
@@ -141,7 +141,7 @@ function showIdiomQuestHomeScreen() {
 /* SETTINGS SCREEN */
 function openIdiomQuestSettingsScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
-    const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
+    const settingsLayer = document.getElementById('idiomquestSettingsLayer') || document.getElementById('idiomQuestSettingsLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     updateIdiomQuestCoins();
