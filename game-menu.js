@@ -2,8 +2,8 @@ const IDIOM_QUEST_STORAGE_KEY = 'idiomquest_save_v1';
 
 const idiomQuestDefaultState = {
     coins: 1200,
-    music: true,
-    sound: true,
+    musicEnabled: false,
+    soundEnabled: true,
     language: 'English'
 };
 
@@ -15,8 +15,8 @@ function loadIdiomQuestState() {
         const parsed = JSON.parse(raw);
         return {
             coins: typeof parsed.coins === 'number' ? parsed.coins : idiomQuestDefaultState.coins,
-            music: typeof parsed.music === 'boolean' ? parsed.music : idiomQuestDefaultState.music,
-            sound: typeof parsed.sound === 'boolean' ? parsed.sound : idiomQuestDefaultState.sound,
+            musicEnabled: typeof parsed.musicEnabled === 'boolean' ? parsed.musicEnabled : idiomQuestDefaultState.musicEnabled,
+            soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : idiomQuestDefaultState.soundEnabled,
             language: typeof parsed.language === 'string' && parsed.language.trim()
                 ? parsed.language
                 : idiomQuestDefaultState.language
@@ -33,8 +33,8 @@ function saveIdiomQuestState() {
     try {
         localStorage.setItem(IDIOM_QUEST_STORAGE_KEY, JSON.stringify({
             coins: idiomQuestState.coins,
-            music: idiomQuestState.music,
-            sound: idiomQuestState.sound,
+            musicEnabled: idiomQuestState.musicEnabled,
+            soundEnabled: idiomQuestState.soundEnabled,
             language: idiomQuestState.language
         }));
     } catch (error) {
@@ -60,19 +60,19 @@ function updateIdiomQuestCoins() {
 }
 
 /* SETTINGS UI SYNC */
-function updateIdiomQuestSettingsUI() {
+function syncIdiomQuestAudioUi() {
     const musicBtn = document.getElementById('idiomQuestMusicBtn');
     const soundBtn = document.getElementById('idiomQuestSoundBtn');
     const langValueEl = document.getElementById('idiomQuestLanguageValue');
 
     if (musicBtn) {
-        musicBtn.setAttribute('aria-pressed', String(idiomQuestState.music));
-        musicBtn.classList.toggle('is-muted', !idiomQuestState.music);
+        musicBtn.classList.toggle('is-on', idiomQuestState.musicEnabled);
+        musicBtn.setAttribute('aria-pressed', String(idiomQuestState.musicEnabled));
     }
 
     if (soundBtn) {
-        soundBtn.setAttribute('aria-pressed', String(idiomQuestState.sound));
-        soundBtn.classList.toggle('is-muted', !idiomQuestState.sound);
+        soundBtn.classList.toggle('is-on', idiomQuestState.soundEnabled);
+        soundBtn.setAttribute('aria-pressed', String(idiomQuestState.soundEnabled));
     }
 
     if (langValueEl) {
@@ -139,17 +139,39 @@ function showIdiomQuestHomeScreen() {
 }
 
 /* SETTINGS SCREEN */
-function showIdiomQuestSettingsScreen() {
+function openIdiomQuestSettingsScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     updateIdiomQuestCoins();
-    updateIdiomQuestSettingsUI();
+    syncIdiomQuestAudioUi();
 
     if (homeLayer) homeLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (settingsLayer) settingsLayer.classList.add('is-active');
+}
+
+function closeIdiomQuestSettingsScreen() {
+    showIdiomQuestHomeScreen();
+}
+
+function toggleIdiomQuestAudio(type) {
+    if (type === 'music') {
+        idiomQuestState.musicEnabled = !idiomQuestState.musicEnabled;
+    } else if (type === 'sound') {
+        idiomQuestState.soundEnabled = !idiomQuestState.soundEnabled;
+    }
+    syncIdiomQuestAudioUi();
+    saveIdiomQuestState();
+}
+
+function handleIdiomQuestSettingsOption(option) {
+    console.log('idiomQuest: Settings option clicked:', option);
+}
+
+function handleIdiomQuestSettingsFooter(action) {
+    console.log('idiomQuest: Settings footer action:', action);
 }
 
 /* BUTTON EVENTS */
@@ -158,10 +180,6 @@ function bindIdiomQuestEvents() {
     const closeSettingsBtn = document.getElementById('idiomQuestCloseSettingsBtn');
     const musicBtn = document.getElementById('idiomQuestMusicBtn');
     const soundBtn = document.getElementById('idiomQuestSoundBtn');
-    const languageRow = document.getElementById('idiomQuestLanguageRow');
-    const helpRow = document.getElementById('idiomQuestHelpRow');
-    const deleteAccountBtn = document.getElementById('idiomQuestDeleteAccountBtn');
-    const privacyBtn = document.getElementById('idiomQuestPrivacyBtn');
 
     const playBtn = document.getElementById('idiomQuestPlayBtn');
     const dailyBtn = document.getElementById('idiomQuestDailyBtn');
@@ -171,59 +189,39 @@ function bindIdiomQuestEvents() {
 
     if (settingsBtn) {
         settingsBtn.addEventListener('click', () => {
-            showIdiomQuestSettingsScreen();
+            openIdiomQuestSettingsScreen();
             console.log('idiomQuest: Settings opened');
         });
     }
 
     if (closeSettingsBtn) {
         closeSettingsBtn.addEventListener('click', () => {
-            showIdiomQuestHomeScreen();
+            closeIdiomQuestSettingsScreen();
             console.log('idiomQuest: Settings closed');
         });
     }
 
     if (musicBtn) {
         musicBtn.addEventListener('click', () => {
-            idiomQuestState.music = !idiomQuestState.music;
-            updateIdiomQuestSettingsUI();
-            saveIdiomQuestState();
-            console.log('idiomQuest: Music toggled ->', idiomQuestState.music);
+            toggleIdiomQuestAudio('music');
+            console.log('idiomQuest: Music toggled ->', idiomQuestState.musicEnabled);
         });
     }
 
     if (soundBtn) {
         soundBtn.addEventListener('click', () => {
-            idiomQuestState.sound = !idiomQuestState.sound;
-            updateIdiomQuestSettingsUI();
-            saveIdiomQuestState();
-            console.log('idiomQuest: Sound toggled ->', idiomQuestState.sound);
+            toggleIdiomQuestAudio('sound');
+            console.log('idiomQuest: Sound toggled ->', idiomQuestState.soundEnabled);
         });
     }
 
-    if (languageRow) {
-        languageRow.addEventListener('click', () => {
-            console.log('idiomQuest: Language clicked');
-        });
-    }
+    document.querySelectorAll('.idiomquest-settings-card').forEach((card) => {
+        card.addEventListener('click', () => handleIdiomQuestSettingsOption(card.dataset.option));
+    });
 
-    if (helpRow) {
-        helpRow.addEventListener('click', () => {
-            console.log('idiomQuest: Help clicked');
-        });
-    }
-
-    if (deleteAccountBtn) {
-        deleteAccountBtn.addEventListener('click', () => {
-            console.log('idiomQuest: Delete Account clicked');
-        });
-    }
-
-    if (privacyBtn) {
-        privacyBtn.addEventListener('click', () => {
-            console.log('idiomQuest: Privacy & Data clicked');
-        });
-    }
+    document.querySelectorAll('.idiomquest-footer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleIdiomQuestSettingsFooter(btn.dataset.footer));
+    });
 
     if (playBtn) {
         playBtn.addEventListener('click', () => {
@@ -263,7 +261,7 @@ function bindIdiomQuestEvents() {
 window.addEventListener('load', () => {
     lockIdiomQuestPortrait();
     updateIdiomQuestCoins();
-    updateIdiomQuestSettingsUI();
+    syncIdiomQuestAudioUi();
     bindIdiomQuestEvents();
 
     setTimeout(() => {
