@@ -222,6 +222,11 @@
                 0 5px 12px rgba(21, 73, 130, 0.20),
                 inset 0 2px 5px rgba(255, 255, 255, 0.95),
                 inset 0 -2px 4px rgba(93, 162, 218, 0.17);
+            transition: transform 0.12s ease;
+        }
+
+        .idiomquest-coin-pill:active {
+            transform: scale(0.93);
         }
 
         .idiomquest-coin-pill::after {
@@ -373,7 +378,7 @@
         }
 
         .idiomquest-play-btn:active {
-            transform: translateX(-50%) scale(0.96);
+            transform: translateX(-50%) scale(0.93);
             filter: brightness(0.96);
         }
 
@@ -417,7 +422,7 @@
         }
 
         .idiomquest-daily-btn:active {
-            transform: translateX(-50%) scale(0.96);
+            transform: translateX(-50%) scale(0.93);
         }
 
         .idiomquest-daily-btn svg {
@@ -732,7 +737,7 @@
         }
 
         .idiomquest-settings-card:active {
-            transform: scale(0.98);
+            transform: scale(0.93);
         }
 
         .idiomquest-card-icon {
@@ -824,11 +829,12 @@
             cursor: pointer;
             padding: 2px 4px;
             text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
-            transition: opacity 0.14s ease;
+            transition: opacity 0.14s ease, transform 0.12s ease;
         }
 
         .idiomquest-footer-btn:active {
             opacity: 0.65;
+            transform: scale(0.93);
         }
 
         .idiomquest-footer-sep {
