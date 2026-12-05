@@ -97,48 +97,48 @@
 
         .idiomquest-loading-title {
             position: absolute;
-            top: 40.2%;
+            top: 33.4%;
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;
-            max-width: 420px;
-            color: #0f428a;
-            font-size: clamp(2.35rem, 9.8vw, 3.6rem);
+            width: 92%;
+            max-width: 560px;
+            color: #13448e;
+            font-size: clamp(2.25rem, 6.2vw, 4.4rem);
             font-weight: 800;
-            letter-spacing: 0.32em;
-            line-height: 1.22;
+            letter-spacing: 0.34em;
+            line-height: 1.24;
             text-align: center;
-            text-indent: 0.32em;
+            text-indent: 0.34em;
         }
 
         .idiomquest-loading-controls {
             position: absolute;
-            top: 87.2%;
+            top: 86.2%;
             left: 50%;
             transform: translateX(-50%);
-            width: 67vw;
-            max-width: 280px;
+            width: 82%;
+            max-width: 780px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         .idiomquest-loading-text {
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             color: #ffffff;
-            font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+            font-size: clamp(0.92rem, 2.2vw, 1.45rem);
             font-weight: 800;
-            letter-spacing: 0.14em;
-            text-indent: 0.14em;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            letter-spacing: 0.16em;
+            text-indent: 0.16em;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
         }
 
         .idiomquest-progress-track {
             width: 100%;
-            height: 13px;
-            padding: 1.5px;
-            background: rgba(20, 38, 66, 0.38);
-            border: 1.5px solid #ffffff;
+            height: clamp(16px, 2.2vw, 24px);
+            padding: 2px;
+            background: rgba(24, 44, 74, 0.28);
+            border: 2px solid #ffffff;
             border-radius: 999px;
             overflow: hidden;
         }
@@ -171,8 +171,8 @@
         .idiomquest-top-bar {
             position: absolute;
             top: max(18px, calc(env(safe-area-inset-top) + 12px));
-            left: 18px;
-            right: 16px;
+            left: 20px;
+            right: 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -182,12 +182,12 @@
             position: relative;
             display: inline-flex;
             align-items: center;
-            height: 32px;
-            background: #0f428a;
-            border: 1.5px solid #ffffff;
+            height: clamp(34px, 4.4vw, 48px);
+            background: #13448e;
+            border: 2px solid #ffffff;
             border-radius: 999px;
-            padding: 0 15px 0 38px;
-            box-shadow: 0 3px 8px rgba(10, 42, 92, 0.22);
+            padding: 0 clamp(16px, 2.4vw, 26px) 0 clamp(42px, 5.6vw, 60px);
+            box-shadow: 0 4px 10px rgba(10, 38, 84, 0.24);
         }
 
         .idiomquest-star-badge {
@@ -195,21 +195,21 @@
             left: -3px;
             top: 50%;
             transform: translateY(-50%);
-            width: 36px;
-            height: 36px;
+            width: clamp(40px, 5.2vw, 56px);
+            height: clamp(40px, 5.2vw, 56px);
             border-radius: 50%;
-            background: radial-gradient(circle at 32% 28%, #ffe770 0%, #f5b418 65%, #d68500 100%);
-            border: 1.5px solid #e09100;
+            background: radial-gradient(circle at 32% 28%, #ffe97a 0%, #f5b418 65%, #d68500 100%);
+            border: 2px solid #d98700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.85);
             flex-shrink: 0;
         }
 
         .idiomquest-star-badge svg {
-            width: 21px;
-            height: 21px;
+            width: 62%;
+            height: 62%;
             fill: #ffe047;
             stroke: #c97a00;
             stroke-width: 1.3;
@@ -218,7 +218,7 @@
 
         .idiomquest-coin-value {
             color: #ffffff;
-            font-size: 1.02rem;
+            font-size: clamp(1.05rem, 2.5vw, 1.55rem);
             font-weight: 800;
             letter-spacing: 0.02em;
             line-height: 1;
@@ -226,59 +226,59 @@
 
         /* Settings button intentionally non-functional for later development */
         .idiomquest-settings-btn {
-            width: 42px;
-            height: 42px;
+            width: clamp(44px, 5.8vw, 62px);
+            height: clamp(44px, 5.8vw, 62px);
             border-radius: 50%;
-            border: 1.5px solid #ffffff;
-            background: #0f428a;
+            border: 2px solid #ffffff;
+            background: #13448e;
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 3px 8px rgba(10, 42, 92, 0.22);
+            box-shadow: 0 4px 10px rgba(10, 38, 84, 0.24);
             cursor: default;
             pointer-events: none;
         }
 
         .idiomquest-settings-btn svg {
-            width: 23px;
-            height: 23px;
+            width: 58%;
+            height: 58%;
             fill: #ffffff;
         }
 
         .idiomquest-home-title {
             position: absolute;
-            top: 33.2%;
+            top: 33.4%;
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;
-            max-width: 420px;
-            color: #0f428a;
-            font-size: clamp(2.35rem, 9.8vw, 3.6rem);
+            width: 92%;
+            max-width: 560px;
+            color: #13448e;
+            font-size: clamp(2.25rem, 6.2vw, 4.4rem);
             font-weight: 800;
-            letter-spacing: 0.32em;
-            line-height: 1.22;
+            letter-spacing: 0.34em;
+            line-height: 1.24;
             text-align: center;
-            text-indent: 0.32em;
+            text-indent: 0.34em;
         }
 
         .idiomquest-play-btn {
             position: absolute;
-            top: 68.2%;
+            top: 68.1%;
             left: 50%;
             transform: translateX(-50%);
             width: 51%;
-            max-width: 220px;
-            height: 56px;
+            max-width: 510px;
+            height: clamp(56px, 7.6vw, 82px);
             border-radius: 999px;
-            border: 1.5px solid #ffffff;
-            background: #0f428a;
+            border: 2px solid #ffffff;
+            background: #13448e;
             color: #ffffff;
-            font-size: clamp(1.35rem, 5.6vw, 1.65rem);
+            font-size: clamp(1.45rem, 3.8vw, 2.35rem);
             font-weight: 800;
             letter-spacing: 0.06em;
             text-indent: 0.06em;
-            box-shadow: 0 6px 14px rgba(10, 42, 92, 0.24);
+            box-shadow: 0 6px 16px rgba(10, 38, 84, 0.26);
             cursor: pointer;
             transition: transform 0.12s ease, filter 0.12s ease;
         }
@@ -290,26 +290,26 @@
 
         .idiomquest-daily-btn {
             position: absolute;
-            top: 77.5%;
+            top: 77.3%;
             left: 50%;
             transform: translateX(-50%);
             width: 47.5%;
-            max-width: 205px;
-            height: 44px;
+            max-width: 475px;
+            height: clamp(44px, 5.8vw, 62px);
             border-radius: 999px;
-            border: 1.5px solid #0f428a;
+            border: 2px solid #13448e;
             background: rgba(255, 255, 255, 0.94);
-            color: #0f428a;
-            font-size: clamp(0.68rem, 2.85vw, 0.82rem);
+            color: #13448e;
+            font-size: clamp(0.72rem, 1.9vw, 1.15rem);
             font-weight: 800;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 0 12px;
+            gap: clamp(6px, 1vw, 12px);
+            padding: 0 14px;
             white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(10, 42, 92, 0.14);
+            box-shadow: 0 4px 12px rgba(10, 38, 84, 0.16);
             cursor: pointer;
             transition: transform 0.12s ease;
         }
@@ -319,53 +319,53 @@
         }
 
         .idiomquest-daily-btn svg {
-            width: 17px;
-            height: 17px;
-            fill: #0f428a;
+            width: clamp(17px, 2.4vw, 26px);
+            height: clamp(17px, 2.4vw, 26px);
+            fill: #13448e;
             flex-shrink: 0;
         }
 
         .idiomquest-alert-dot {
             position: absolute;
-            top: -8px;
-            right: -3px;
-            width: 20px;
-            height: 20px;
+            top: clamp(-9px, -1.1vw, -12px);
+            right: clamp(-3px, 0.2vw, 4px);
+            width: clamp(20px, 2.8vw, 30px);
+            height: clamp(20px, 2.8vw, 30px);
             border-radius: 50%;
             background: #df2929;
-            border: 1.5px solid #ffffff;
+            border: 2px solid #ffffff;
             color: #ffffff;
-            font-size: 0.76rem;
+            font-size: clamp(0.76rem, 1.6vw, 1.05rem);
             font-weight: 900;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
         }
 
         .idiomquest-bottom-icons {
             position: absolute;
-            top: 86.2%;
+            top: 85.8%;
             left: 50%;
             transform: translateX(-50%);
             width: 48.5%;
-            max-width: 215px;
+            max-width: 485px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .idiomquest-circle-btn {
-            width: 46px;
-            height: 46px;
+            width: clamp(48px, 6.4vw, 68px);
+            height: clamp(48px, 6.4vw, 68px);
             border-radius: 50%;
-            border: 1.5px solid #ffffff;
-            background: #0f428a;
+            border: 2px solid #ffffff;
+            background: #13448e;
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 5px 12px rgba(10, 42, 92, 0.24);
+            box-shadow: 0 6px 14px rgba(10, 38, 84, 0.26);
             cursor: pointer;
             transition: transform 0.12s ease;
         }
@@ -375,8 +375,8 @@
         }
 
         .idiomquest-circle-btn svg {
-            width: 22px;
-            height: 22px;
+            width: 52%;
+            height: 52%;
             fill: #ffffff;
         }
     </style>
