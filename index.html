@@ -336,7 +336,7 @@
             filter: drop-shadow(0 1px 1px rgba(255,255,255,0.7));
         }
 
-        /* GAME TITLE */
+        /* GAME TITLE - NO UNDERLINE */
 
         .idiomquest-home-title {
             position: absolute;
@@ -359,22 +359,6 @@
                 0 4px 8px rgba(32,91,154,0.12);
         }
 
-        /* GOLDEN CURVED UNDERLINE */
-
-        .idiomquest-home-title::after {
-            content: "";
-            position: absolute;
-            left: 8%;
-            width: 84%;
-            height: 27px;
-            bottom: -23px;
-
-            border-top: 2px solid #f5c64c;
-            border-radius: 50% 50% 0 0;
-
-            filter: drop-shadow(0 1px 2px rgba(255,219,120,0.7));
-        }
-
         /* PLAY BUTTON */
 
         .idiomquest-play-btn {
@@ -388,7 +372,6 @@
             height: clamp(56px, 7.6vw, 82px);
 
             border-radius: 999px;
-
             border: 2px solid #9ce2ff;
 
             background: linear-gradient(
@@ -753,7 +736,7 @@
 
             </div>
 
-            <!-- GAME TITLE -->
+            <!-- GAME TITLE: NO UNDERLINE -->
             <div class="idiomquest-home-title" id="idiomQuestHomeTitle">
                 IDIOM<br>QUEST
             </div>
