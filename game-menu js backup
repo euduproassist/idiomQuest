@@ -8,33 +8,39 @@ function loadIdiomQuestState() {
     try {
         const raw = localStorage.getItem(IDIOM_QUEST_STORAGE_KEY);
         if (!raw) return { ...idiomQuestDefaultState };
+
         const parsed = JSON.parse(raw);
         return {
             coins: typeof parsed.coins === 'number' ? parsed.coins : idiomQuestDefaultState.coins
         };
-    } catch {
+    } catch (error) {
+        console.error('idiomQuest: Could not load saved game state.', error);
         return { ...idiomQuestDefaultState };
     }
 }
+
+const idiomQuestState = loadIdiomQuestState();
 
 function saveIdiomQuestState() {
     try {
         localStorage.setItem(IDIOM_QUEST_STORAGE_KEY, JSON.stringify({
             coins: idiomQuestState.coins
         }));
-    } catch {
-        // Ignore storage errors
+    } catch (error) {
+        console.error('idiomQuest: Could not save game state.', error);
     }
 }
 
-const idiomQuestState = loadIdiomQuestState();
-
+/* PORTRAIT ORIENTATION */
 function lockIdiomQuestPortrait() {
-    if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock('portrait').catch(() => {});
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        screen.orientation.lock('portrait').catch(() => {
+            // Orientation locking may not be supported by every browser.
+        });
     }
 }
 
+/* COIN COUNTER */
 function updateIdiomQuestCoins() {
     const coinEl = document.getElementById('idiomQuestCoinCount');
     if (coinEl) {
@@ -42,6 +48,7 @@ function updateIdiomQuestCoins() {
     }
 }
 
+/* SCREEN TRANSITIONS */
 function showIdiomQuestLoadingScreen() {
     const logoScreen = document.getElementById('idiomQuestLogoScreen');
     const bgImg = document.getElementById('idiomQuestBgImg');
@@ -54,12 +61,16 @@ function showIdiomQuestLoadingScreen() {
     startIdiomQuestLoadingBar();
 }
 
+/* LOADING BAR */
 function startIdiomQuestLoadingBar() {
     const fillEl = document.getElementById('idiomQuestProgressFill');
     const textEl = document.getElementById('idiomQuestLoadingText');
 
     let progress = 0;
     let dots = 0;
+    const totalTime = 2400;
+    const stepTime = 25;
+    const stepIncrement = 100 / (totalTime / stepTime);
 
     const dotsTimer = setInterval(() => {
         dots = (dots % 3) + 1;
@@ -67,10 +78,6 @@ function startIdiomQuestLoadingBar() {
             textEl.textContent = 'LOADING' + '.'.repeat(dots);
         }
     }, 380);
-
-    const totalTime = 2400;
-    const stepTime = 25;
-    const stepIncrement = 100 / (totalTime / stepTime);
 
     const progressTimer = setInterval(() => {
         progress = Math.min(100, progress + stepIncrement);
@@ -86,6 +93,7 @@ function startIdiomQuestLoadingBar() {
     }, stepTime);
 }
 
+/* HOME SCREEN */
 function showIdiomQuestHomeScreen() {
     const loadingLayer = document.getElementById('idiomQuestLoadingLayer');
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
@@ -96,6 +104,7 @@ function showIdiomQuestHomeScreen() {
     if (homeLayer) homeLayer.classList.add('is-active');
 }
 
+/* BUTTON EVENTS */
 function bindIdiomQuestEvents() {
     const playBtn = document.getElementById('idiomQuestPlayBtn');
     const dailyBtn = document.getElementById('idiomQuestDailyBtn');
@@ -137,6 +146,7 @@ function bindIdiomQuestEvents() {
     }
 }
 
+/* APPLICATION STARTUP */
 window.addEventListener('load', () => {
     lockIdiomQuestPortrait();
     updateIdiomQuestCoins();
@@ -147,6 +157,7 @@ window.addEventListener('load', () => {
     }, 3000);
 });
 
+/* ORIENTATION CHANGE */
 window.addEventListener('orientationchange', () => {
     lockIdiomQuestPortrait();
 });
