@@ -314,7 +314,7 @@
         /* PLAY BUTTON */
         .idiomquest-play-btn {
             position: absolute;
-            top: 68.1%;
+            top: 65.5%;
             left: 50%;
             transform: translateX(-50%);
             width: 51%;
@@ -385,7 +385,7 @@
         /* BOTTOM BUTTONS */
         .idiomquest-bottom-icons {
             position: absolute;
-            top: 79.4%;
+            top: 77%;
             left: 50%;
             transform: translateX(-50%);
             width: 48.5%;
@@ -399,28 +399,14 @@
             position: relative;
             width: clamp(48px, 6.4vw, 68px);
             height: clamp(48px, 6.4vw, 68px);
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.98);
-            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(224, 243, 255, 0.91) 65%, rgba(165, 216, 250, 0.84));
-            color: #0752a4;
+            border: none;
+            background: transparent;
+            color: #0753a5;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow:
-                0 6px 14px rgba(15, 70, 125, 0.20),
-                inset 0 2px 5px rgba(255, 255, 255, 0.95),
-                inset 0 -3px 5px rgba(65, 145, 210, 0.19);
             cursor: pointer;
             transition: transform 0.12s ease;
-        }
-
-        .idiomquest-circle-btn::after {
-            content: "";
-            position: absolute;
-            inset: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            border-radius: 50%;
-            pointer-events: none;
         }
 
         .idiomquest-circle-btn:active {
@@ -430,10 +416,10 @@
         .idiomquest-circle-btn svg {
             position: relative;
             z-index: 1;
-            width: 52%;
-            height: 52%;
+            width: 66%;
+            height: 66%;
             fill: #0753a5;
-            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.65));
+            filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.75));
         }
 
         /* SETTINGS SCREEN */
@@ -781,8 +767,8 @@
 
         @media (max-height: 650px) {
             .idiomquest-title-stack { top: 30%; }
-            .idiomquest-play-btn { top: 67%; }
-            .idiomquest-bottom-icons { top: 78.5%; }
+            .idiomquest-play-btn { top: 64.5%; }
+            .idiomquest-bottom-icons { top: 76%; }
             .idiomquest-settings-heading { font-size: 1.65rem; margin-bottom: 16px; }
             .idiomquest-audio-orb { width: 76px; height: 76px; }
             .idiomquest-audio-row { gap: 28px; margin-bottom: 20px; }
