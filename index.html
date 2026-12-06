@@ -400,46 +400,31 @@
             width: clamp(48px, 6.4vw, 68px);
             height: clamp(48px, 6.4vw, 68px);
             border-radius: 50%;
-            border: 2px solid #9ce2ff;
-            background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
-            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.98);
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(224, 243, 255, 0.91) 65%, rgba(165, 216, 250, 0.84));
+            color: #0752a4;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             box-shadow:
-                0 7px 15px rgba(11, 66, 125, 0.28),
-                0 0 8px rgba(105, 210, 255, 0.75),
-                inset 0 3px 5px rgba(255, 255, 255, 0.72),
-                inset 0 -5px 8px rgba(0, 34, 105, 0.30);
+                0 6px 14px rgba(15, 70, 125, 0.20),
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
+                inset 0 -3px 5px rgba(65, 145, 210, 0.19);
             cursor: pointer;
-            transition: transform 0.12s ease, filter 0.12s ease;
-            overflow: hidden;
-        }
-
-        .idiomquest-circle-btn::before {
-            content: "";
-            position: absolute;
-            inset: 4px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.42);
-            pointer-events: none;
+            transition: transform 0.12s ease;
         }
 
         .idiomquest-circle-btn::after {
             content: "";
             position: absolute;
-            top: 0;
-            left: 12%;
-            width: 76%;
-            height: 45%;
+            inset: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.78);
             border-radius: 50%;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
         .idiomquest-circle-btn:active {
             transform: scale(0.93);
-            filter: brightness(0.96);
         }
 
         .idiomquest-circle-btn svg {
@@ -447,8 +432,8 @@
             z-index: 1;
             width: 52%;
             height: 52%;
-            fill: #fff;
-            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.18));
+            fill: #0753a5;
+            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.65));
         }
 
         /* SETTINGS SCREEN */
