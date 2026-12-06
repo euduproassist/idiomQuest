@@ -139,6 +139,19 @@
             text-indent: 0.2em;
         }
 
+        .idiomquest-title-arc {
+            width: min(104%, 580px);
+            height: clamp(20px, 4.2vw, 34px);
+            margin-top: clamp(2px, 0.8vw, 8px);
+            display: block;
+            overflow: visible;
+            pointer-events: none;
+            filter:
+                drop-shadow(0 0 6px rgba(255, 236, 148, 0.95))
+                drop-shadow(0 0 14px rgba(255, 198, 54, 0.72))
+                drop-shadow(0 2px 3px rgba(128, 72, 0, 0.28));
+        }
+
         .idiomquest-loading-controls {
             position: absolute;
             top: 86.2%;
@@ -777,6 +790,27 @@
     </style>
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+            <linearGradient id="idiomQuestGoldArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#e59a16" stop-opacity="0"/>
+                <stop offset="12%" stop-color="#f5b82e" stop-opacity="0.85"/>
+                <stop offset="30%" stop-color="#ffe785" stop-opacity="1"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="70%" stop-color="#ffe785" stop-opacity="1"/>
+                <stop offset="88%" stop-color="#f5b82e" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#e59a16" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="idiomQuestGoldShineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fff6b8" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="65%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#fff6b8" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
     <div class="idiomquest-screen-container" id="idiomQuestContainer">
         <!-- LOGO IMAGE -->
         <div class="idiomquest-logo-screen is-active" id="idiomQuestLogoScreen">
@@ -791,6 +825,10 @@
             <div class="idiomquest-title-stack idiomquest-home-title" id="idiomQuestLoadingTitle">
                 <span class="idiomquest-title-line idiomquest-title-line--top">IDIOM</span>
                 <span class="idiomquest-title-line idiomquest-title-line--bottom">QUEST</span>
+                <svg class="idiomquest-title-arc" viewBox="0 0 600 44" aria-hidden="true">
+                    <path d="M 16 36 Q 300 4 584 36 Q 300 10 16 36 Z" fill="url(#idiomQuestGoldArcGrad)"/>
+                    <path d="M 48 34 Q 300 5 552 34" fill="none" stroke="url(#idiomQuestGoldShineGrad)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
             <div class="idiomquest-loading-controls">
                 <div class="idiomquest-loading-text" id="idiomQuestLoadingText">LOADING...</div>
@@ -820,6 +858,10 @@
             <div class="idiomquest-title-stack idiomquest-home-title" id="idiomQuestHomeTitle">
                 <span class="idiomquest-title-line idiomquest-title-line--top">IDIOM</span>
                 <span class="idiomquest-title-line idiomquest-title-line--bottom">QUEST</span>
+                <svg class="idiomquest-title-arc" viewBox="0 0 600 44" aria-hidden="true">
+                    <path d="M 16 36 Q 300 4 584 36 Q 300 10 16 36 Z" fill="url(#idiomQuestGoldArcGrad)"/>
+                    <path d="M 48 34 Q 300 5 552 34" fill="none" stroke="url(#idiomQuestGoldShineGrad)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- PLAY BUTTON -->
