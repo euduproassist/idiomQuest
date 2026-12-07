@@ -301,7 +301,7 @@ function renderIdiomQuestProgressList() {
         const slotsGrid = document.createElement('div');
         slotsGrid.className = 'idiomquest-category-slots';
 
-        for (let i = 0; i < 5; i += 1) {
+        for (let i = 0; i < 25; i += 1) {
             const levelNum = category.startLevel + i;
             const slotBtn = document.createElement('button');
             slotBtn.type = 'button';
