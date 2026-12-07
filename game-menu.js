@@ -1,5 +1,143 @@
 const IDIOM_QUEST_STORAGE_KEY = 'idiomquest_save_v1';
 
+const idiomQuestCategories = [
+    {
+        id: 'animals',
+        title: 'Animals',
+        levelsLabel: 'Levels 0 - 25',
+        startLevel: 1,
+        unlocked: true,
+        expanded: true,
+        iconType: 'paw'
+    },
+    {
+        id: 'food-and-drink',
+        title: 'Food & Drink',
+        levelsLabel: 'Levels 26 - 50',
+        startLevel: 26,
+        unlocked: false,
+        expanded: false,
+        iconType: 'food'
+    },
+    {
+        id: 'body-and-health',
+        title: 'Body & Health',
+        levelsLabel: 'Levels 51 - 75',
+        startLevel: 51,
+        unlocked: false,
+        expanded: false,
+        iconType: 'heart'
+    },
+    {
+        id: 'weather-and-nature',
+        title: 'Weather & Nature',
+        levelsLabel: 'Levels 76 - 100',
+        startLevel: 76,
+        unlocked: false,
+        expanded: false,
+        iconType: 'tree'
+    },
+    {
+        id: 'money-and-business',
+        title: 'Money & Business',
+        levelsLabel: 'Levels 101 - 125',
+        startLevel: 101,
+        unlocked: false,
+        expanded: false,
+        iconType: 'coins'
+    },
+    {
+        id: 'time-and-speed',
+        title: 'Time & Speed',
+        levelsLabel: 'Levels 126 - 150',
+        startLevel: 126,
+        unlocked: false,
+        expanded: false,
+        iconType: 'clock'
+    },
+    {
+        id: 'sports-and-games',
+        title: 'Sports & Games',
+        levelsLabel: 'Levels 151 - 175',
+        startLevel: 151,
+        unlocked: false,
+        expanded: false,
+        iconType: 'trophy'
+    },
+    {
+        id: 'travel-nautical-and-movement',
+        title: 'Travel, Nautical & Movement',
+        levelsLabel: 'Levels 176 - 200',
+        startLevel: 176,
+        unlocked: false,
+        expanded: false,
+        iconType: 'compass'
+    },
+    {
+        id: 'emotions-mood-and-personality',
+        title: 'Emotions, Mood & Personality',
+        levelsLabel: 'Levels 201 - 225',
+        startLevel: 201,
+        unlocked: false,
+        expanded: false,
+        iconType: 'smile'
+    },
+    {
+        id: 'communication-secrets-and-honesty',
+        title: 'Communication, Secrets & Honesty',
+        levelsLabel: 'Levels 226 - 250',
+        startLevel: 226,
+        unlocked: false,
+        expanded: false,
+        iconType: 'chat'
+    },
+    {
+        id: 'colors',
+        title: 'Colors',
+        levelsLabel: 'Levels 251 - 275',
+        startLevel: 251,
+        unlocked: false,
+        expanded: false,
+        iconType: 'palette'
+    },
+    {
+        id: 'effort-difficulty-and-problem-solving',
+        title: 'Effort, Difficulty & Problem-Solving',
+        levelsLabel: 'Levels 276 - 300',
+        startLevel: 276,
+        unlocked: false,
+        expanded: false,
+        iconType: 'puzzle'
+    },
+    {
+        id: 'knowledge-intelligence-and-sanity',
+        title: 'Knowledge, Intelligence & Sanity',
+        levelsLabel: 'Levels 301 - 325',
+        startLevel: 301,
+        unlocked: false,
+        expanded: false,
+        iconType: 'brain'
+    },
+    {
+        id: 'clothing-and-household-objects',
+        title: 'Clothing & Household objects',
+        levelsLabel: 'Levels 326 - 350',
+        startLevel: 326,
+        unlocked: false,
+        expanded: false,
+        iconType: 'home'
+    },
+    {
+        id: 'luck-risk-and-danger',
+        title: 'Luck, Risk & Danger',
+        levelsLabel: 'Levels 351 - 375',
+        startLevel: 351,
+        unlocked: false,
+        expanded: false,
+        iconType: 'shield'
+    }
+];
+
 const idiomQuestDefaultState = {
     coins: 1200,
     musicEnabled: true,
@@ -80,6 +218,112 @@ function syncIdiomQuestAudioUi() {
     }
 }
 
+/* PROGRESS SCREEN SVG HELPERS */
+function getCategoryIconSvg(iconType) {
+    switch (iconType) {
+        case 'paw':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="8.5" r="2.1"/><circle cx="10.5" cy="6" r="2.2"/><circle cx="14.5" cy="6.5" r="2.1"/><circle cx="17.8" cy="9.5" r="2"/><path d="M12 11.2c-3.1 0-5.6 2.1-5.6 4.7 0 1.8 1.5 2.8 3.2 2.5.8-.2 1.6-.5 2.4-.5s1.6.3 2.4.5c1.7.3 3.2-.7 3.2-2.5 0-2.6-2.5-4.7-5.6-4.7Z"/></svg>';
+        case 'food':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7h2V3h1.5v7H12V3h1.5v8.5c0 1.4-.9 2.5-2.2 2.8V21H8.7v-6.7c-1.3-.3-2.2-1.4-2.2-2.8V3H7Zm9.5 0c1.9 0 3.5 1.8 3.5 4.5v6.5h-2V21h-2.5V3h1Z"/></svg>';
+        case 'heart':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.6 13.2a4.8 4.8 0 0 1 6.8-6.8l.6.6.6-.6a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></svg>';
+        case 'tree':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a5.2 5.2 0 0 0-5.1 4.2A4.4 4.4 0 0 0 7.5 15.6H11v5.6h2v-5.6h3.5a4.4 4.4 0 0 0 .6-8.6A5.2 5.2 0 0 0 12 2.8Z"/></svg>';
+        case 'coins':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7.5" rx="5" ry="2.5"/><path d="M4 7.5v3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5Zm0 4.5v3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5Zm10.5 1.5c2.5 0 5.5-.9 5.5-2.3v2.8c0 1.4-2.2 2.5-5 2.5h-.5v-3Zm0 4.2c2.5 0 5.5-.9 5.5-2.3v2.8c0 1.4-2.2 2.5-5 2.5h-.5v-3Z"/></svg>';
+        case 'clock':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm1 9.4 3.5 2.1-1 1.7L11 13.5V7h2v5.4Z"/></svg>';
+        case 'trophy':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v4c0 2.8-1.9 5.1-4.6 5.8L14 17h3v2H7v-2h3l.6-3.2C7.9 13.1 6 10.8 6 8V4Zm-2 1h2v4c-1.4-.2-2.4-1.4-2.4-2.9V6A1 1 0 0 1 4 5Zm14 0h2a1 1 0 0 1 1 1v.1C21 7.6 20 8.8 18.6 9V5Z"/></svg>';
+        case 'compass':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm3.6 5.4-1.8 4.9-4.9 1.8 1.8-4.9 4.9-1.8Z"/></svg>';
+        case 'smile':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm-3.2 7a1.3 1.3 0 1 1 0 2.6A1.3 1.3 0 0 1 8.8 10Zm6.4 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 17.5a4.6 4.6 0 0 1-4-2.3h8a4.6 4.6 0 0 1-4 2.3Z"/></svg>';
+        case 'chat':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 4v-4H6a2 2 0 0 1-2-2V5Z"/></svg>';
+        case 'palette':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18h1.5a2 2 0 0 0 0-4H12a1.5 1.5 0 0 1 0-3h4.5a4.5 4.5 0 0 0 0-9H12Zm-3.5 7.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3.5-2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
+        case 'puzzle':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a2.5 2.5 0 0 1 2.5 2.5V7h3.5A1.5 1.5 0 0 1 18 8.5V12h1.5a2.5 2.5 0 0 1 0 5H18v2.5a1.5 1.5 0 0 1-1.5 1.5H13v-1.5a2.5 2.5 0 0 0-5 0V21H5.5A1.5 1.5 0 0 1 4 19.5V16h1.5a2.5 2.5 0 0 0 0-5H4V8.5A1.5 1.5 0 0 1 5.5 7H9V5.5A2.5 2.5 0 0 1 10.5 3Z"/></svg>';
+        case 'brain':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3.5 3.5 0 0 0-3.5 3.5c0 .4.1.8.2 1.1A3.5 3.5 0 0 0 4 12c0 1.2.6 2.3 1.5 2.9-.1.4-.2.8-.2 1.2A3.5 3.5 0 0 0 8.8 19.6c.4.3.9.4 1.4.4H11V4H9Zm4 0v16h.8c.5 0 1-.1 1.4-.4a3.5 3.5 0 0 0 3.5-3.5c0-.4-.1-.8-.2-1.2.9-.6 1.5-1.7 1.5-2.9 0-1.3-.7-2.5-1.7-3.4.1-.3.2-.7.2-1.1A3.5 3.5 0 0 0 15 4h-2Z"/></svg>';
+        case 'home':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.5 11H6v9h5v-5h2v5h5v-9h2.5L12 3.2Z"/></svg>';
+        case 'shield':
+        default:
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.8 6v5.7c0 4.8 3.1 9.1 7.2 10.5 4.1-1.4 7.2-5.7 7.2-10.5V6L12 2.8Z"/></svg>';
+    }
+}
+
+function getLockIconSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6.8-3a1.8 1.8 0 0 1 3.6 0v3h-3.6V7Zm2.7 9.4v1.8h-1.8v-1.8a1.4 1.4 0 1 1 1.8 0Z"/></svg>';
+}
+
+function getChevronUpSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg>';
+}
+
+function renderIdiomQuestProgressList() {
+    const listEl = document.getElementById('idiomQuestProgressList');
+    if (!listEl) return;
+
+    listEl.innerHTML = '';
+
+    idiomQuestCategories.forEach((category) => {
+        const card = document.createElement('div');
+        card.className = 'idiomquest-category-card' + (category.expanded ? ' is-expanded' : '');
+        card.dataset.categoryId = category.id;
+
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.className = 'idiomquest-category-header';
+        headerBtn.setAttribute('aria-expanded', String(category.expanded));
+
+        const statusBadgeHtml = category.expanded && category.unlocked
+            ? getChevronUpSvg()
+            : getLockIconSvg();
+
+        headerBtn.innerHTML = `
+            <span class="idiomquest-category-icon-wrap">${getCategoryIconSvg(category.iconType)}</span>
+            <span class="idiomquest-category-divider" aria-hidden="true"></span>
+            <span class="idiomquest-category-meta">
+                <div class="idiomquest-category-title">${category.title}</div>
+                <div class="idiomquest-category-levels">${category.levelsLabel}</div>
+            </span>
+            <span class="idiomquest-category-status" aria-hidden="true">${statusBadgeHtml}</span>
+        `;
+
+        headerBtn.addEventListener('click', () => {
+            category.expanded = !category.expanded;
+            renderIdiomQuestProgressList();
+        });
+
+        const slotsGrid = document.createElement('div');
+        slotsGrid.className = 'idiomquest-category-slots';
+
+        for (let i = 0; i < 5; i += 1) {
+            const levelNum = category.startLevel + i;
+            const slotBtn = document.createElement('button');
+            slotBtn.type = 'button';
+            const isSlotUnlocked = category.unlocked && i === 0;
+            slotBtn.className = 'idiomquest-level-slot' + (isSlotUnlocked ? ' is-unlocked' : '');
+            slotBtn.innerHTML = isSlotUnlocked
+                ? `<span>${levelNum === 1 ? 'START' : levelNum}</span>`
+                : `${getLockIconSvg()}<span>${levelNum}</span>`;
+
+            slotBtn.addEventListener('click', () => {
+                console.log('idiomQuest: Progress slot clicked:', category.id, 'Level', levelNum);
+            });
+
+            slotsGrid.appendChild(slotBtn);
+        }
+
+        card.appendChild(headerBtn);
+        card.appendChild(slotsGrid);
+        listEl.appendChild(card);
+    });
+}
+
 /* SCREEN TRANSITIONS */
 function showIdiomQuestLoadingScreen() {
     const logoScreen = document.getElementById('idiomQuestLogoScreen');
@@ -129,25 +373,48 @@ function startIdiomQuestLoadingBar() {
 function showIdiomQuestHomeScreen() {
     const loadingLayer = document.getElementById('idiomQuestLoadingLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
+    const progressLayer = document.getElementById('idiomQuestProgressLayer');
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     if (loadingLayer) loadingLayer.classList.remove('is-active');
     if (settingsLayer) settingsLayer.classList.remove('is-active');
+    if (progressLayer) progressLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (homeLayer) homeLayer.classList.add('is-active');
+}
+
+/* PROGRESS SCREEN */
+function openIdiomQuestProgressScreen() {
+    const homeLayer = document.getElementById('idiomQuestHomeLayer');
+    const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
+    const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const bgImg = document.getElementById('idiomQuestBgImg');
+
+    renderIdiomQuestProgressList();
+
+    if (homeLayer) homeLayer.classList.remove('is-active');
+    if (settingsLayer) settingsLayer.classList.remove('is-active');
+    if (bgImg) bgImg.classList.add('is-active');
+    if (progressLayer) progressLayer.classList.add('is-active');
+}
+
+function closeIdiomQuestProgressScreen() {
+    showIdiomQuestHomeScreen();
 }
 
 /* SETTINGS SCREEN */
 function openIdiomQuestSettingsScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
-    const settingsLayer = document.getElementById('idiomquestSettingsLayer') || document.getElementById('idiomQuestSettingsLayer');
+    const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     updateIdiomQuestCoins();
     syncIdiomQuestAudioUi();
 
     if (homeLayer) homeLayer.classList.remove('is-active');
+    if (progressLayer) progressLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (settingsLayer) settingsLayer.classList.add('is-active');
 }
@@ -178,11 +445,11 @@ function handleIdiomQuestSettingsFooter(action) {
 function bindIdiomQuestEvents() {
     const settingsBtn = document.getElementById('idiomQuestSettingsBtn');
     const closeSettingsBtn = document.getElementById('idiomQuestCloseSettingsBtn');
+    const closeProgressBtn = document.getElementById('idiomQuestCloseProgressBtn');
     const musicBtn = document.getElementById('idiomQuestMusicBtn');
     const soundBtn = document.getElementById('idiomQuestSoundBtn');
 
     const playBtn = document.getElementById('idiomQuestPlayBtn');
-    const dailyBtn = document.getElementById('idiomQuestDailyBtn');
     const statsBtn = document.getElementById('idiomQuestStatsBtn');
     const giftBtn = document.getElementById('idiomQuestGiftBtn');
     const storeBtn = document.getElementById('idiomQuestStoreBtn');
@@ -198,6 +465,13 @@ function bindIdiomQuestEvents() {
         closeSettingsBtn.addEventListener('click', () => {
             closeIdiomQuestSettingsScreen();
             console.log('idiomQuest: Settings closed');
+        });
+    }
+
+    if (closeProgressBtn) {
+        closeProgressBtn.addEventListener('click', () => {
+            closeIdiomQuestProgressScreen();
+            console.log('idiomQuest: Progress closed');
         });
     }
 
@@ -229,15 +503,10 @@ function bindIdiomQuestEvents() {
         });
     }
 
-    if (dailyBtn) {
-        dailyBtn.addEventListener('click', () => {
-            console.log('idiomQuest: DAILY CHALLENGE clicked');
-        });
-    }
-
     if (statsBtn) {
         statsBtn.addEventListener('click', () => {
-            console.log('idiomQuest: Stats clicked');
+            openIdiomQuestProgressScreen();
+            console.log('idiomQuest: Progress opened');
         });
     }
 
@@ -262,6 +531,7 @@ window.addEventListener('load', () => {
     lockIdiomQuestPortrait();
     updateIdiomQuestCoins();
     syncIdiomQuestAudioUi();
+    renderIdiomQuestProgressList();
     bindIdiomQuestEvents();
 
     setTimeout(() => {
