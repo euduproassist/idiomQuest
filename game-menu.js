@@ -259,9 +259,8 @@ function getLockIconSvg() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6.8-3a1.8 1.8 0 0 1 3.6 0v3h-3.6V7Zm2.7 9.4v1.8h-1.8v-1.8a1.4 1.4 0 1 1 1.8 0Z"/></svg>';
 }
 
-function getArrowChevronSvg(expanded) {
-    const points = expanded ? '6 14 12 9 18 14' : '6 10 12 15 18 10';
-    return `<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="${points}"/></svg>`;
+function getChevronUpSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg>';
 }
 
 function renderIdiomQuestProgressList() {
@@ -280,9 +279,8 @@ function renderIdiomQuestProgressList() {
         headerBtn.className = 'idiomquest-category-header';
         headerBtn.setAttribute('aria-expanded', String(category.expanded));
 
-        const isArrow = Boolean(category.unlocked);
-        const statusBadgeHtml = isArrow
-            ? getArrowChevronSvg(category.expanded)
+        const statusBadgeHtml = category.expanded && category.unlocked
+            ? getChevronUpSvg()
             : getLockIconSvg();
 
         headerBtn.innerHTML = `
@@ -292,7 +290,7 @@ function renderIdiomQuestProgressList() {
                 <div class="idiomquest-category-title">${category.title}</div>
                 <div class="idiomquest-category-levels">${category.levelsLabel}</div>
             </span>
-            <span class="idiomquest-category-status${isArrow ? ' is-arrow-badge' : ''}" aria-hidden="true">${statusBadgeHtml}</span>
+            <span class="idiomquest-category-status" aria-hidden="true">${statusBadgeHtml}</span>
         `;
 
         headerBtn.addEventListener('click', () => {
