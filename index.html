@@ -695,6 +695,12 @@
             object-fit: cover;
             display: block;
             z-index: 0;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .idiomquest-level-slot.is-locked .idiomquest-level-slot-img {
+            filter: blur(4px) saturate(0.75);
+            transform: scale(1.14);
         }
 
         .idiomquest-level-slot-scrim {
@@ -703,6 +709,10 @@
             background: linear-gradient(180deg, rgba(6, 36, 74, 0.22) 0%, rgba(6, 36, 74, 0.56) 100%);
             z-index: 1;
             pointer-events: none;
+        }
+
+        .idiomquest-level-slot.is-locked .idiomquest-level-slot-scrim {
+            background: linear-gradient(180deg, rgba(12, 34, 62, 0.34) 0%, rgba(12, 34, 62, 0.64) 100%);
         }
 
         .idiomquest-level-slot svg,
