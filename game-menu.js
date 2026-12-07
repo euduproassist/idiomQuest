@@ -344,7 +344,7 @@ function renderIdiomQuestProgressList() {
             const levelImgSrc = getLevelImageSrc(levelNum);
 
             slotBtn.className = 'idiomquest-level-slot'
-                + (isSlotUnlocked ? ' is-unlocked' : ' is-locked')
+                + (isSlotUnlocked ? ' is-unlocked' : '')
                 + (levelImgSrc ? ' has-photo' : '');
 
             const labelText = isSlotUnlocked
