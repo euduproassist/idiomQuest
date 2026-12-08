@@ -619,7 +619,7 @@ function renderIdiomQuestRewardsList() {
 
         const iconWrap = document.createElement('span');
         iconWrap.className = 'idiomquest-reward-icon-wrap';
-        iconWrap.innerHTML = `<img src="${item.imageSrc}" alt="${item.title}" loading="eager" decoding="async">`;
+        iconWrap.innerHTML = `<img src="${item.imageSrc}" alt="${item.title}" loading="lazy">`;
         const imgEl = iconWrap.querySelector('img');
         if (imgEl) {
             imgEl.addEventListener('error', () => {
@@ -729,7 +729,7 @@ function renderIdiomQuestRewardsList() {
     summaryEl.innerHTML = `
         <div class="idiomquest-all-challenges-card">
             <span class="idiomquest-all-challenges-trophy">
-                <img src="./assets/trophy-plant.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+                <img src="./assets/trophy-plant.webp" alt="" aria-hidden="true">
             </span>
             <div class="idiomquest-all-challenges-body">
                 <div class="idiomquest-all-challenges-top">
@@ -741,17 +741,17 @@ function renderIdiomQuestRewardsList() {
                 </div>
                 <div class="idiomquest-all-challenges-rewards">
                     <span class="idiomquest-all-challenges-reward-item">
-                        <img src="./assets/coin.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+                        <img src="./assets/coin.webp" alt="" aria-hidden="true">
                         <span>${IDIOM_QUEST_ALL_CHALLENGES_REWARD.coins}</span>
                     </span>
                     <span class="idiomquest-all-challenges-sep" aria-hidden="true">|</span>
                     <span class="idiomquest-all-challenges-reward-item">
-                        <img src="./assets/bulb.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+                        <img src="./assets/bulb.webp" alt="" aria-hidden="true">
                         <span>${IDIOM_QUEST_ALL_CHALLENGES_REWARD.hints}</span>
                     </span>
                     <span class="idiomquest-all-challenges-sep" aria-hidden="true">|</span>
                     <span class="idiomquest-all-challenges-reward-item">
-                        <img src="./assets/hammer.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+                        <img src="./assets/hammer.webp" alt="" aria-hidden="true">
                         <span>${IDIOM_QUEST_ALL_CHALLENGES_REWARD.reveals}</span>
                     </span>
                 </div>
