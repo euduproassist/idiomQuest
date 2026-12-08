@@ -1120,7 +1120,7 @@
             text-shadow: 0 1px 2px rgba(0, 35, 90, 0.22);
         }
 
-        /* REWARDS SCREEN — MATCHING PHOTO 2 SPACING, VISIBILITY & CLARITY */
+        /* REWARDS SCREEN */
         .idiomquest-rewards-layer {
             position: absolute;
             inset: 0;
@@ -1129,7 +1129,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: max(18px, calc(env(safe-area-inset-top) + 12px)) 16px max(16px, calc(env(safe-area-inset-bottom) + 12px));
+            padding: max(18px, calc(env(safe-area-inset-top) + 12px)) 16px max(16px, calc(env(safe-area-inset-bottom) + 10px));
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.45s ease-in-out;
@@ -1153,21 +1153,21 @@
 
         .idiomquest-rewards-heading {
             color: #0751a4;
-            font-size: clamp(1.65rem, 4.7vw, 2.25rem);
+            font-size: clamp(1.6rem, 4.6vw, 2.2rem);
             font-weight: 900;
             letter-spacing: 0.08em;
             line-height: 1.1;
-            margin-top: 12px;
-            margin-bottom: 14px;
+            margin-top: 2px;
+            margin-bottom: 10px;
             flex-shrink: 0;
             text-shadow:
-                0 2px 2px rgba(255, 255, 255, 0.85),
-                0 4px 10px rgba(32, 91, 154, 0.16);
+                0 2px 2px rgba(255, 255, 255, 0.78),
+                0 4px 8px rgba(32, 91, 154, 0.14);
         }
 
         .idiomquest-rewards-scroll {
             width: 100%;
-            max-width: 444px;
+            max-width: 440px;
             flex: 1;
             min-height: 0;
             overflow-y: auto;
@@ -1176,8 +1176,8 @@
             -webkit-overflow-scrolling: touch;
             display: flex;
             flex-direction: column;
-            gap: 7px;
-            padding: 2px 2px 4px;
+            gap: 9px;
+            padding: 2px 2px 8px;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
@@ -1191,15 +1191,15 @@
             width: 100%;
             border-radius: 26px;
             border: 2px solid #78c9f5;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(225, 242, 255, 0.88));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(225, 242, 255, 0.85));
             box-shadow:
                 0 6px 14px rgba(14, 75, 132, 0.17),
-                inset 0 2px 5px rgba(255, 255, 255, 0.96),
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
                 inset 0 -2px 4px rgba(100, 174, 224, 0.18);
-            padding: 8px 12px;
+            padding: 9px 12px;
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
             flex-shrink: 0;
         }
 
@@ -1207,7 +1207,7 @@
             content: "";
             position: absolute;
             inset: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.82);
             border-radius: 22px;
             pointer-events: none;
         }
@@ -1215,12 +1215,12 @@
         .idiomquest-reward-icon-wrap {
             position: relative;
             z-index: 1;
-            width: 64px;
-            height: 64px;
-            border-radius: 17px;
-            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.99), rgba(204, 232, 255, 0.90));
-            border: 1.5px solid rgba(120, 201, 245, 0.9);
-            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.95);
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(204, 232, 255, 0.88));
+            border: 1.5px solid rgba(120, 201, 245, 0.85);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.9);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1229,8 +1229,8 @@
         }
 
         .idiomquest-reward-icon-wrap img {
-            width: 100%;
-            height: 100%;
+            width: 92%;
+            height: 92%;
             object-fit: contain;
             display: block;
             filter: drop-shadow(0 2px 4px rgba(102, 65, 0, 0.22));
@@ -1240,7 +1240,7 @@
             position: relative;
             z-index: 1;
             width: 2px;
-            height: 48px;
+            height: 46px;
             background: linear-gradient(180deg, rgba(7, 83, 165, 0.15) 0%, rgba(7, 83, 165, 0.65) 50%, rgba(7, 83, 165, 0.15) 100%);
             border-radius: 999px;
             flex-shrink: 0;
@@ -1258,7 +1258,7 @@
 
         .idiomquest-reward-title {
             color: #0750a0;
-            font-size: clamp(0.98rem, 2.65vw, 1.15rem);
+            font-size: clamp(0.96rem, 2.6vw, 1.12rem);
             font-weight: 900;
             line-height: 1.15;
             letter-spacing: 0.01em;
@@ -1266,7 +1266,7 @@
 
         .idiomquest-reward-sub {
             color: #168bea;
-            font-size: clamp(0.77rem, 2.08vw, 0.9rem);
+            font-size: clamp(0.76rem, 2.05vw, 0.88rem);
             font-weight: 800;
             line-height: 1.22;
         }
@@ -1302,7 +1302,7 @@
 
         .idiomquest-reward-progress-label {
             color: #0750a0;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 900;
             line-height: 1;
             flex-shrink: 0;
@@ -1311,8 +1311,8 @@
         .idiomquest-reward-action-btn {
             position: relative;
             z-index: 1;
-            min-width: 88px;
-            padding: 8px 12px;
+            min-width: 84px;
+            padding: 8px 11px;
             border-radius: 999px;
             display: inline-flex;
             flex-direction: column;
@@ -1362,7 +1362,7 @@
         .idiomquest-reward-action-top {
             position: relative;
             z-index: 1;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 900;
             letter-spacing: 0.08em;
             line-height: 1;
@@ -1372,7 +1372,7 @@
         .idiomquest-reward-action-bottom {
             position: relative;
             z-index: 1;
-            font-size: clamp(0.82rem, 2.2vw, 0.96rem);
+            font-size: clamp(0.8rem, 2.15vw, 0.94rem);
             font-weight: 900;
             line-height: 1.15;
             text-shadow: 0 1px 2px rgba(0, 35, 90, 0.22);
@@ -1380,9 +1380,9 @@
 
         .idiomquest-rewards-summary-wrap {
             width: 100%;
-            max-width: 444px;
+            max-width: 440px;
             flex-shrink: 0;
-            margin-top: 2px;
+            margin-top: 6px;
             z-index: 2;
         }
 
@@ -1391,22 +1391,22 @@
             width: 100%;
             border-radius: 24px;
             border: 2px solid #78c9f5;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(225, 242, 255, 0.88));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(225, 242, 255, 0.86));
             box-shadow:
                 0 6px 14px rgba(14, 75, 132, 0.18),
-                inset 0 2px 5px rgba(255, 255, 255, 0.96),
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
                 inset 0 -2px 4px rgba(100, 174, 224, 0.18);
             padding: 9px 12px;
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
         }
 
         .idiomquest-all-challenges-card::after {
             content: "";
             position: absolute;
             inset: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.82);
             border-radius: 20px;
             pointer-events: none;
         }
@@ -1414,11 +1414,11 @@
         .idiomquest-all-challenges-trophy {
             position: relative;
             z-index: 1;
-            width: 62px;
-            height: 62px;
-            border-radius: 16px;
-            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.99), rgba(204, 232, 255, 0.90));
-            border: 1.5px solid rgba(120, 201, 245, 0.9);
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(204, 232, 255, 0.88));
+            border: 1.5px solid rgba(120, 201, 245, 0.85);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1427,11 +1427,10 @@
         }
 
         .idiomquest-all-challenges-trophy img {
-            width: 100%;
-            height: 100%;
+            width: 92%;
+            height: 92%;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 2px 4px rgba(102, 65, 0, 0.22));
         }
 
         .idiomquest-all-challenges-body {
@@ -1453,7 +1452,7 @@
 
         .idiomquest-all-challenges-title {
             color: #0750a0;
-            font-size: clamp(0.94rem, 2.55vw, 1.08rem);
+            font-size: clamp(0.92rem, 2.5vw, 1.06rem);
             font-weight: 900;
             line-height: 1.15;
         }
@@ -1461,7 +1460,7 @@
         .idiomquest-all-challenges-count,
         .idiomquest-all-challenges-badge {
             color: #0750a0;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 900;
             line-height: 1;
             flex-shrink: 0;
@@ -1508,30 +1507,29 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .idiomquest-all-challenges-reward-item {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             color: #0750a0;
-            font-size: clamp(0.84rem, 2.25vw, 0.98rem);
+            font-size: clamp(0.8rem, 2.15vw, 0.92rem);
             font-weight: 900;
             line-height: 1;
         }
 
         .idiomquest-all-challenges-reward-item img {
-            width: 23px;
-            height: 23px;
+            width: 20px;
+            height: 20px;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 1px 2px rgba(7, 83, 165, 0.18));
         }
 
         .idiomquest-all-challenges-sep {
-            color: rgba(7, 83, 165, 0.38);
-            font-size: 0.9rem;
+            color: rgba(7, 83, 165, 0.35);
+            font-size: 0.85rem;
             font-weight: 900;
             line-height: 1;
         }
@@ -1890,9 +1888,6 @@
             .idiomquest-audio-orb { width: 76px; height: 76px; }
             .idiomquest-audio-row { gap: 28px; margin-bottom: 20px; }
             .idiomquest-settings-card { min-height: 60px; padding: 10px 16px; }
-            .idiomquest-rewards-heading { margin-top: 8px; margin-bottom: 10px; }
-            .idiomquest-reward-icon-wrap { width: 56px; height: 56px; }
-            .idiomquest-all-challenges-trophy { width: 54px; height: 54px; }
         }
     </style>
 </head>
