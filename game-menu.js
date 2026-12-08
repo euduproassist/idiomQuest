@@ -292,7 +292,8 @@ const idiomQuestStoreSections = [
                 title: 'Remove Ads Permanently',
                 subtitle: 'No forced ads forever',
                 price: 'R129.99',
-                iconType: 'no-ads'
+                iconType: 'no-ads',
+                imageSrc: './assets/no-ads.webp'
             }
         ]
     }
