@@ -140,6 +140,144 @@ const idiomQuestCategories = [
     }
 ];
 
+const idiomQuestStoreSections = [
+    {
+        section: 'Coins',
+        items: [
+            {
+                id: 'small-pack',
+                type: 'coin',
+                title: 'Small Pack',
+                subtitle: '500 coins',
+                coins: 500,
+                price: 'R19.99',
+                iconType: 'coin',
+                imageSrc: './assets/coin.webp'
+            },
+            {
+                id: 'bronze-pack',
+                type: 'coin',
+                title: 'Bronze Pack',
+                subtitle: '1,500 coins',
+                coins: 1500,
+                price: 'R49.99',
+                iconType: 'coin',
+                imageSrc: './assets/coin.webp'
+            },
+            {
+                id: 'silver-pack',
+                type: 'coin',
+                title: 'Silver Pack',
+                subtitle: '4,000 coins',
+                coins: 4000,
+                price: 'R99.99',
+                iconType: 'coin',
+                imageSrc: './assets/coin.webp'
+            },
+            {
+                id: 'gold-pack',
+                type: 'coin',
+                title: 'Gold Pack',
+                subtitle: '9,000 coins',
+                coins: 9000,
+                price: 'R199.99',
+                iconType: 'coin',
+                imageSrc: './assets/coin.webp'
+            },
+            {
+                id: 'platinum-pack',
+                type: 'coin',
+                title: 'Platinum Pack',
+                subtitle: '23,000 coins',
+                coins: 23000,
+                price: 'R499.99',
+                iconType: 'coin',
+                imageSrc: './assets/coin.webp'
+            },
+            {
+                id: 'diamond-pack',
+                type: 'coin',
+                title: 'Diamond Pack',
+                subtitle: '45,000 coins',
+                coins: 45000,
+                price: 'R899.99',
+                iconType: 'diamond',
+                imageSrc: './assets/coin.webp'
+            }
+        ]
+    },
+    {
+        section: 'Passes',
+        items: [
+            {
+                id: 'weekly-pass',
+                type: 'pass',
+                title: 'Weekly Pass (1 week)',
+                price: 'R49.99',
+                iconType: 'pass-week',
+                perks: [
+                    'No ads',
+                    '200 coins daily',
+                    '2 hints daily',
+                    '1 reveal daily'
+                ]
+            },
+            {
+                id: 'monthly-pass',
+                type: 'pass',
+                title: 'Monthly Pass (1 month)',
+                price: 'R149.99',
+                iconType: 'pass-month',
+                perks: [
+                    'No ads',
+                    '300 coins daily',
+                    '2 hints daily',
+                    '2 reveals daily'
+                ]
+            },
+            {
+                id: 'yearly-pass',
+                type: 'pass',
+                title: 'Yearly Pass (1 year)',
+                price: 'R699.99',
+                iconType: 'pass-year',
+                perks: [
+                    'No ads',
+                    '500 coins daily',
+                    '3 hints daily',
+                    '3 reveals daily'
+                ]
+            },
+            {
+                id: 'forever-pass',
+                type: 'pass',
+                title: 'Forever Pass (Forever)',
+                price: 'R1,499.99',
+                iconType: 'pass-forever',
+                perks: [
+                    'No ads forever',
+                    '500 coins daily forever',
+                    '3 hints daily forever',
+                    '3 reveals daily forever'
+                ]
+            }
+        ]
+    },
+    {
+        section: 'Ads',
+        items: [
+            {
+                id: 'remove-ads-permanently',
+                type: 'ads',
+                title: 'Remove Ads Permanently',
+                subtitle: 'No forced ads forever',
+                price: 'R129.99',
+                iconType: 'no-ads'
+            }
+        ]
+    }
+];
+
 const idiomQuestDefaultState = {
     coins: 1200,
     musicEnabled: true,
@@ -344,7 +482,7 @@ function renderIdiomQuestProgressList() {
             const levelImgSrc = getLevelImageSrc(levelNum);
 
             slotBtn.className = 'idiomquest-level-slot'
-                + (isSlotUnlocked ? ' is-unlocked' : '')
+                + (isSlotUnlocked ? ' is-unlocked' : ' is-locked')
                 + (levelImgSrc ? ' has-photo' : '');
 
             const labelText = isSlotUnlocked
@@ -381,6 +519,119 @@ function renderIdiomQuestProgressList() {
         card.appendChild(slotsGrid);
         listEl.appendChild(card);
     });
+}
+
+/* STORE SCREEN ICONS & RENDERING */
+function getStoreIconSvg(iconType) {
+    switch (iconType) {
+        case 'diamond':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 4h11.6L22 9.5 12 20.5 2 9.5 6.2 4Zm1.1 2L4.6 9.5 12 17.7l7.4-8.2L16.7 6H7.3Z"/></svg>';
+        case 'pass-week':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.2 2.2 0 0 0 0 4.4V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.4a2.2 2.2 0 0 0 0-4.4V7Zm5 1.5v7h2v-7H9Zm4 0v7h2v-7h-2Z"/></svg>';
+        case 'pass-month':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V3h-2v2H9V3H7Zm12 7H5v9h14v-9Z"/></svg>';
+        case 'pass-year':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8L12 17l-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z"/></svg>';
+        case 'pass-forever':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 8.5c-2.6 0-4.7 1.6-4.7 3.5s2.1 3.5 4.7 3.5c1.7 0 3.2-.8 4.8-2.3 1.6 1.5 3.1 2.3 4.8 2.3 2.6 0 4.7-1.6 4.7-3.5s-2.1-3.5-4.7-3.5c-1.7 0-3.2.8-4.8 2.3-1.6-1.5-3.1-2.3-4.8-2.3Zm0 2c1 0 2 .6 3.3 1.5-1.3.9-2.3 1.5-3.3 1.5-1.4 0-2.7-.7-2.7-1.5s1.3-1.5 2.7-1.5Zm9.6 0c1.4 0 2.7.7 2.7 1.5s-1.3 1.5-2.7 1.5c-1 0-2-.6-3.3-1.5 1.3-.9 2.3-1.5 3.3-1.5Z"/></svg>';
+        case 'no-ads':
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8A9.2 9.2 0 1 0 21.2 12 9.2 9.2 0 0 0 12 2.8Zm0 2a7.16 7.16 0 0 1 4.55 1.63L6.43 16.55A7.2 7.2 0 0 1 12 4.8Zm0 14.4a7.16 7.16 0 0 1-4.55-1.63L17.57 7.45A7.2 7.2 0 0 1 12 19.2Z"/></svg>';
+        case 'coin':
+        default:
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.8"/></svg>';
+    }
+}
+
+function renderIdiomQuestStoreList() {
+    const listEl = document.getElementById('idiomQuestStoreList');
+    if (!listEl) return;
+
+    listEl.innerHTML = '';
+
+    idiomQuestStoreSections.forEach((sectionGroup) => {
+        const sectionLabel = document.createElement('div');
+        sectionLabel.className = 'idiomquest-store-section-label';
+        sectionLabel.textContent = sectionGroup.section.toUpperCase();
+        listEl.appendChild(sectionLabel);
+
+        sectionGroup.items.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'idiomquest-store-card' + (item.type === 'pass' ? ' idiomquest-store-card--pass' : '');
+            card.dataset.storeId = item.id;
+
+            const iconWrap = document.createElement('span');
+            iconWrap.className = 'idiomquest-store-icon-wrap';
+            if (item.imageSrc) {
+                iconWrap.innerHTML = `<img src="${item.imageSrc}" alt="${item.title}" loading="lazy">`;
+                const imgEl = iconWrap.querySelector('img');
+                if (imgEl) {
+                    imgEl.addEventListener('error', () => {
+                        iconWrap.innerHTML = getStoreIconSvg(item.iconType);
+                    }, { once: true });
+                }
+            } else {
+                iconWrap.innerHTML = getStoreIconSvg(item.iconType);
+            }
+
+            const divider = document.createElement('span');
+            divider.className = 'idiomquest-store-divider';
+            divider.setAttribute('aria-hidden', 'true');
+
+            const meta = document.createElement('div');
+            meta.className = 'idiomquest-store-meta';
+
+            const titleEl = document.createElement('div');
+            titleEl.className = 'idiomquest-store-title';
+            titleEl.textContent = item.title;
+            meta.appendChild(titleEl);
+
+            if (item.subtitle) {
+                const subEl = document.createElement('div');
+                subEl.className = 'idiomquest-store-sub';
+                subEl.textContent = item.subtitle;
+                meta.appendChild(subEl);
+            }
+
+            if (Array.isArray(item.perks) && item.perks.length > 0) {
+                const perksList = document.createElement('ul');
+                perksList.className = 'idiomquest-store-perks';
+                item.perks.forEach((perk) => {
+                    const li = document.createElement('li');
+                    li.textContent = perk;
+                    perksList.appendChild(li);
+                });
+                meta.appendChild(perksList);
+            }
+
+            const buyBtn = document.createElement('button');
+            buyBtn.type = 'button';
+            buyBtn.className = 'idiomquest-store-buy-btn';
+            buyBtn.setAttribute('aria-label', `Buy ${item.title} for ${item.price}`);
+            buyBtn.innerHTML = `
+                <span class="idiomquest-store-buy-label">BUY</span>
+                <span class="idiomquest-store-buy-price">${item.price}</span>
+            `;
+
+            buyBtn.addEventListener('click', () => {
+                handleIdiomQuestStorePurchase(item);
+            });
+
+            card.appendChild(iconWrap);
+            card.appendChild(divider);
+            card.appendChild(meta);
+            card.appendChild(buyBtn);
+            listEl.appendChild(card);
+        });
+    });
+}
+
+function handleIdiomQuestStorePurchase(item) {
+    if (item.type === 'coin' && typeof item.coins === 'number') {
+        idiomQuestState.coins += item.coins;
+        updateIdiomQuestCoins();
+        saveIdiomQuestState();
+    }
+    console.log('idiomQuest: Store purchase triggered:', item.id, item.price);
 }
 
 /* SCREEN TRANSITIONS */
@@ -433,12 +684,14 @@ function showIdiomQuestHomeScreen() {
     const loadingLayer = document.getElementById('idiomQuestLoadingLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
     const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const storeLayer = document.getElementById('idiomQuestStoreLayer');
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     if (loadingLayer) loadingLayer.classList.remove('is-active');
     if (settingsLayer) settingsLayer.classList.remove('is-active');
     if (progressLayer) progressLayer.classList.remove('is-active');
+    if (storeLayer) storeLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (homeLayer) homeLayer.classList.add('is-active');
 }
@@ -447,6 +700,7 @@ function showIdiomQuestHomeScreen() {
 function openIdiomQuestProgressScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
+    const storeLayer = document.getElementById('idiomQuestStoreLayer');
     const progressLayer = document.getElementById('idiomQuestProgressLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
@@ -454,6 +708,7 @@ function openIdiomQuestProgressScreen() {
 
     if (homeLayer) homeLayer.classList.remove('is-active');
     if (settingsLayer) settingsLayer.classList.remove('is-active');
+    if (storeLayer) storeLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (progressLayer) progressLayer.classList.add('is-active');
 }
@@ -462,10 +717,33 @@ function closeIdiomQuestProgressScreen() {
     showIdiomQuestHomeScreen();
 }
 
+/* STORE SCREEN */
+function openIdiomQuestStoreScreen() {
+    const homeLayer = document.getElementById('idiomQuestHomeLayer');
+    const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
+    const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const storeLayer = document.getElementById('idiomQuestStoreLayer');
+    const bgImg = document.getElementById('idiomQuestBgImg');
+
+    updateIdiomQuestCoins();
+    renderIdiomQuestStoreList();
+
+    if (homeLayer) homeLayer.classList.remove('is-active');
+    if (settingsLayer) settingsLayer.classList.remove('is-active');
+    if (progressLayer) progressLayer.classList.remove('is-active');
+    if (bgImg) bgImg.classList.add('is-active');
+    if (storeLayer) storeLayer.classList.add('is-active');
+}
+
+function closeIdiomQuestStoreScreen() {
+    showIdiomQuestHomeScreen();
+}
+
 /* SETTINGS SCREEN */
 function openIdiomQuestSettingsScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const storeLayer = document.getElementById('idiomQuestStoreLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
@@ -474,6 +752,7 @@ function openIdiomQuestSettingsScreen() {
 
     if (homeLayer) homeLayer.classList.remove('is-active');
     if (progressLayer) progressLayer.classList.remove('is-active');
+    if (storeLayer) storeLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (settingsLayer) settingsLayer.classList.add('is-active');
 }
@@ -505,6 +784,7 @@ function bindIdiomQuestEvents() {
     const settingsBtn = document.getElementById('idiomQuestSettingsBtn');
     const closeSettingsBtn = document.getElementById('idiomQuestCloseSettingsBtn');
     const closeProgressBtn = document.getElementById('idiomQuestCloseProgressBtn');
+    const closeStoreBtn = document.getElementById('idiomQuestCloseStoreBtn');
     const musicBtn = document.getElementById('idiomQuestMusicBtn');
     const soundBtn = document.getElementById('idiomQuestSoundBtn');
 
@@ -531,6 +811,13 @@ function bindIdiomQuestEvents() {
         closeProgressBtn.addEventListener('click', () => {
             closeIdiomQuestProgressScreen();
             console.log('idiomQuest: Progress closed');
+        });
+    }
+
+    if (closeStoreBtn) {
+        closeStoreBtn.addEventListener('click', () => {
+            closeIdiomQuestStoreScreen();
+            console.log('idiomQuest: Store closed');
         });
     }
 
@@ -580,7 +867,8 @@ function bindIdiomQuestEvents() {
 
     if (storeBtn) {
         storeBtn.addEventListener('click', () => {
-            console.log('idiomQuest: Store clicked');
+            openIdiomQuestStoreScreen();
+            console.log('idiomQuest: Store opened');
         });
     }
 }
@@ -591,6 +879,7 @@ window.addEventListener('load', () => {
     updateIdiomQuestCoins();
     syncIdiomQuestAudioUi();
     renderIdiomQuestProgressList();
+    renderIdiomQuestStoreList();
     bindIdiomQuestEvents();
 
     setTimeout(() => {
