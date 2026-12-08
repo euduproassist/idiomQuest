@@ -849,6 +849,73 @@
             height: 48px;
             border-radius: 15px;
             margin-top: 2px;
+            overflow: visible;
+        }
+
+        .idiomquest-pass-calendar {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            background: #ffffff;
+            border: 2px solid #0753a5;
+            border-radius: 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            box-shadow: 0 2px 4px rgba(7, 83, 165, 0.18);
+        }
+
+        .idiomquest-pass-calendar-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 9px;
+            background: #168bea;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .idiomquest-pass-calendar-rings {
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 6px;
+            z-index: 1;
+        }
+
+        .idiomquest-pass-calendar-ring {
+            width: 3px;
+            height: 5px;
+            background: #ffffff;
+            border: 1px solid #0753a5;
+            border-radius: 2px;
+        }
+
+        .idiomquest-pass-calendar-body {
+            color: #0750a0;
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .idiomquest-pass-calendar-body--30 {
+            font-size: 0.84rem;
+        }
+
+        .idiomquest-pass-calendar-body--365 {
+            font-size: 0.7rem;
+        }
+
+        .idiomquest-pass-infinity {
+            color: #0750a0;
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1;
         }
 
         .idiomquest-store-card--pass .idiomquest-store-divider {
