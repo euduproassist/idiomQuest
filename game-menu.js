@@ -212,7 +212,7 @@ const idiomQuestStoreSections = [
             {
                 id: 'weekly-pass',
                 type: 'pass',
-                title: 'Weekly Pass (1 week)',
+                title: 'Weekly Pass',
                 price: 'R49.99',
                 iconType: 'pass-week',
                 perks: [
@@ -220,12 +220,17 @@ const idiomQuestStoreSections = [
                     '200 coins daily',
                     '2 hints daily',
                     '1 reveal daily'
+                ],
+                totals: [
+                    '1,400 Coins',
+                    '14 Hints',
+                    '7 Reveals'
                 ]
             },
             {
                 id: 'monthly-pass',
                 type: 'pass',
-                title: 'Monthly Pass (1 month)',
+                title: 'Monthly Pass',
                 price: 'R149.99',
                 iconType: 'pass-month',
                 perks: [
@@ -233,12 +238,17 @@ const idiomQuestStoreSections = [
                     '300 coins daily',
                     '2 hints daily',
                     '2 reveals daily'
+                ],
+                totals: [
+                    '9,000 Coins',
+                    '60 Hints',
+                    '60 Reveals'
                 ]
             },
             {
                 id: 'yearly-pass',
                 type: 'pass',
-                title: 'Yearly Pass (1 year)',
+                title: 'Yearly Pass',
                 price: 'R699.99',
                 iconType: 'pass-year',
                 perks: [
@@ -246,12 +256,17 @@ const idiomQuestStoreSections = [
                     '500 coins daily',
                     '3 hints daily',
                     '3 reveals daily'
+                ],
+                totals: [
+                    '182,500 Coins',
+                    '1,095 Hints',
+                    '1,095 Reveals'
                 ]
             },
             {
                 id: 'forever-pass',
                 type: 'pass',
-                title: 'Forever Pass (Forever)',
+                title: 'Forever Pass',
                 price: 'R1,499.99',
                 iconType: 'pass-forever',
                 perks: [
@@ -259,6 +274,11 @@ const idiomQuestStoreSections = [
                     '500 coins daily forever',
                     '3 hints daily forever',
                     '3 reveals daily forever'
+                ],
+                totals: [
+                    'Unlimited Coins',
+                    'Unlimited Hints',
+                    'Unlimited Reveals'
                 ]
             }
         ]
@@ -527,7 +547,7 @@ function getStoreIconSvg(iconType) {
         case 'diamond':
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 4h11.6L22 9.5 12 20.5 2 9.5 6.2 4Zm1.1 2L4.6 9.5 12 17.7l7.4-8.2L16.7 6H7.3Z"/></svg>';
         case 'pass-week':
-            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.2 2.2 0 0 0 0 4.4V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.4a2.2 2.2 0 0 0 0-4.4V7Zm5 1.5v7h2v-7H9Zm4 0v7h2v-7h-2Z"/></svg>';
+            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5A2.5 2.5 0 0 1 8 3h8a2.5 2.5 0 0 1 2.5 2.5V8.3a2.7 2.7 0 0 0 0 5.4v4.8A2.5 2.5 0 0 1 16 21H8a2.5 2.5 0 0 1-2.5-2.5v-4.8a2.7 2.7 0 0 0 0-5.4V5.5Zm4.2 3.2v1.6h4.6V8.7H9.7Zm0 3.4v1.6h4.6v-1.6H9.7Zm0 3.4v1.6h3v-1.6h-3Z"/></svg>';
         case 'pass-month':
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V3h-2v2H9V3H7Zm12 7H5v9h14v-9Z"/></svg>';
         case 'pass-year':
@@ -540,6 +560,83 @@ function getStoreIconSvg(iconType) {
         default:
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.8"/></svg>';
     }
+}
+
+function createStoreBuyButton(item) {
+    const buyBtn = document.createElement('button');
+    buyBtn.type = 'button';
+    buyBtn.className = 'idiomquest-store-buy-btn';
+    buyBtn.setAttribute('aria-label', `Buy ${item.title} for ${item.price}`);
+    buyBtn.innerHTML = `
+        <span class="idiomquest-store-buy-label">BUY</span>
+        <span class="idiomquest-store-buy-price">${item.price}</span>
+    `;
+    buyBtn.addEventListener('click', () => {
+        handleIdiomQuestStorePurchase(item);
+    });
+    return buyBtn;
+}
+
+function renderPassStoreCard(item) {
+    const card = document.createElement('div');
+    card.className = 'idiomquest-store-card idiomquest-store-card--pass';
+    card.dataset.storeId = item.id;
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'idiomquest-store-icon-wrap';
+    iconWrap.innerHTML = getStoreIconSvg(item.iconType);
+
+    const divider = document.createElement('span');
+    divider.className = 'idiomquest-store-divider';
+    divider.setAttribute('aria-hidden', 'true');
+
+    const meta = document.createElement('div');
+    meta.className = 'idiomquest-store-meta';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'idiomquest-store-title';
+    titleEl.textContent = item.title;
+    meta.appendChild(titleEl);
+
+    if (Array.isArray(item.perks) && item.perks.length > 0) {
+        const perksList = document.createElement('ul');
+        perksList.className = 'idiomquest-pass-perks';
+        item.perks.forEach((perk) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span class="idiomquest-pass-check" aria-hidden="true">✓</span><span>${perk}</span>`;
+            perksList.appendChild(li);
+        });
+        meta.appendChild(perksList);
+    }
+
+    const rightCol = document.createElement('div');
+    rightCol.className = 'idiomquest-pass-right';
+
+    const totalBlock = document.createElement('div');
+    totalBlock.className = 'idiomquest-pass-total-block';
+
+    const totalTitle = document.createElement('div');
+    totalTitle.className = 'idiomquest-pass-total-title';
+    totalTitle.textContent = 'TOTAL';
+    totalBlock.appendChild(totalTitle);
+
+    if (Array.isArray(item.totals)) {
+        item.totals.forEach((line) => {
+            const lineEl = document.createElement('div');
+            lineEl.className = 'idiomquest-pass-total-line';
+            lineEl.textContent = line;
+            totalBlock.appendChild(lineEl);
+        });
+    }
+
+    rightCol.appendChild(totalBlock);
+    rightCol.appendChild(createStoreBuyButton(item));
+
+    card.appendChild(iconWrap);
+    card.appendChild(divider);
+    card.appendChild(meta);
+    card.appendChild(rightCol);
+    return card;
 }
 
 function renderIdiomQuestStoreList() {
@@ -555,8 +652,13 @@ function renderIdiomQuestStoreList() {
         listEl.appendChild(sectionLabel);
 
         sectionGroup.items.forEach((item) => {
+            if (item.type === 'pass') {
+                listEl.appendChild(renderPassStoreCard(item));
+                return;
+            }
+
             const card = document.createElement('div');
-            card.className = 'idiomquest-store-card' + (item.type === 'pass' ? ' idiomquest-store-card--pass' : '');
+            card.className = 'idiomquest-store-card';
             card.dataset.storeId = item.id;
 
             const iconWrap = document.createElement('span');
@@ -592,34 +694,10 @@ function renderIdiomQuestStoreList() {
                 meta.appendChild(subEl);
             }
 
-            if (Array.isArray(item.perks) && item.perks.length > 0) {
-                const perksList = document.createElement('ul');
-                perksList.className = 'idiomquest-store-perks';
-                item.perks.forEach((perk) => {
-                    const li = document.createElement('li');
-                    li.textContent = perk;
-                    perksList.appendChild(li);
-                });
-                meta.appendChild(perksList);
-            }
-
-            const buyBtn = document.createElement('button');
-            buyBtn.type = 'button';
-            buyBtn.className = 'idiomquest-store-buy-btn';
-            buyBtn.setAttribute('aria-label', `Buy ${item.title} for ${item.price}`);
-            buyBtn.innerHTML = `
-                <span class="idiomquest-store-buy-label">BUY</span>
-                <span class="idiomquest-store-buy-price">${item.price}</span>
-            `;
-
-            buyBtn.addEventListener('click', () => {
-                handleIdiomQuestStorePurchase(item);
-            });
-
             card.appendChild(iconWrap);
             card.appendChild(divider);
             card.appendChild(meta);
-            card.appendChild(buyBtn);
+            card.appendChild(createStoreBuyButton(item));
             listEl.appendChild(card);
         });
     });
