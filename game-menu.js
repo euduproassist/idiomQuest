@@ -546,19 +546,52 @@ function getStoreIconSvg(iconType) {
     switch (iconType) {
         case 'diamond':
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 4h11.6L22 9.5 12 20.5 2 9.5 6.2 4Zm1.1 2L4.6 9.5 12 17.7l7.4-8.2L16.7 6H7.3Z"/></svg>';
-        case 'pass-week':
-            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5A2.5 2.5 0 0 1 8 3h8a2.5 2.5 0 0 1 2.5 2.5V8.3a2.7 2.7 0 0 0 0 5.4v4.8A2.5 2.5 0 0 1 16 21H8a2.5 2.5 0 0 1-2.5-2.5v-4.8a2.7 2.7 0 0 0 0-5.4V5.5Zm4.2 3.2v1.6h4.6V8.7H9.7Zm0 3.4v1.6h4.6v-1.6H9.7Zm0 3.4v1.6h3v-1.6h-3Z"/></svg>';
-        case 'pass-month':
-            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V3h-2v2H9V3H7Zm12 7H5v9h14v-9Z"/></svg>';
-        case 'pass-year':
-            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8L12 17l-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z"/></svg>';
-        case 'pass-forever':
-            return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 8.5c-2.6 0-4.7 1.6-4.7 3.5s2.1 3.5 4.7 3.5c1.7 0 3.2-.8 4.8-2.3 1.6 1.5 3.1 2.3 4.8 2.3 2.6 0 4.7-1.6 4.7-3.5s-2.1-3.5-4.7-3.5c-1.7 0-3.2.8-4.8 2.3-1.6-1.5-3.1-2.3-4.8-2.3Zm0 2c1 0 2 .6 3.3 1.5-1.3.9-2.3 1.5-3.3 1.5-1.4 0-2.7-.7-2.7-1.5s1.3-1.5 2.7-1.5Zm9.6 0c1.4 0 2.7.7 2.7 1.5s-1.3 1.5-2.7 1.5c-1 0-2-.6-3.3-1.5 1.3-.9 2.3-1.5 3.3-1.5Z"/></svg>';
         case 'no-ads':
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8A9.2 9.2 0 1 0 21.2 12 9.2 9.2 0 0 0 12 2.8Zm0 2a7.16 7.16 0 0 1 4.55 1.63L6.43 16.55A7.2 7.2 0 0 1 12 4.8Zm0 14.4a7.16 7.16 0 0 1-4.55-1.63L17.57 7.45A7.2 7.2 0 0 1 12 19.2Z"/></svg>';
         case 'coin':
         default:
             return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.8"/></svg>';
+    }
+}
+
+function getPassBadgeHtml(iconType) {
+    switch (iconType) {
+        case 'pass-week':
+            return `
+                <div class="idiomquest-pass-calendar" aria-hidden="true">
+                    <div class="idiomquest-pass-calendar-rings">
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                    </div>
+                    <div class="idiomquest-pass-calendar-header"></div>
+                    <div class="idiomquest-pass-calendar-body">7</div>
+                </div>
+            `;
+        case 'pass-month':
+            return `
+                <div class="idiomquest-pass-calendar" aria-hidden="true">
+                    <div class="idiomquest-pass-calendar-rings">
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                    </div>
+                    <div class="idiomquest-pass-calendar-header"></div>
+                    <div class="idiomquest-pass-calendar-body idiomquest-pass-calendar-body--30">30</div>
+                </div>
+            `;
+        case 'pass-year':
+            return `
+                <div class="idiomquest-pass-calendar" aria-hidden="true">
+                    <div class="idiomquest-pass-calendar-rings">
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                        <span class="idiomquest-pass-calendar-ring"></span>
+                    </div>
+                    <div class="idiomquest-pass-calendar-header"></div>
+                    <div class="idiomquest-pass-calendar-body idiomquest-pass-calendar-body--365">365</div>
+                </div>
+            `;
+        case 'pass-forever':
+        default:
+            return `<span class="idiomquest-pass-infinity" aria-hidden="true">∞</span>`;
     }
 }
 
@@ -584,7 +617,7 @@ function renderPassStoreCard(item) {
 
     const iconWrap = document.createElement('span');
     iconWrap.className = 'idiomquest-store-icon-wrap';
-    iconWrap.innerHTML = getStoreIconSvg(item.iconType);
+    iconWrap.innerHTML = getPassBadgeHtml(item.iconType);
 
     const divider = document.createElement('span');
     divider.className = 'idiomquest-store-divider';
