@@ -8,7 +8,8 @@ const idiomQuestCategories = [
         startLevel: 1,
         unlocked: true,
         expanded: true,
-        iconType: 'paw'
+        iconType: 'paw',
+        imageSrc: './assets/animals.webp'
     },
     {
         id: 'food-and-drink',
@@ -17,7 +18,8 @@ const idiomQuestCategories = [
         startLevel: 26,
         unlocked: false,
         expanded: false,
-        iconType: 'food'
+        iconType: 'food',
+        imageSrc: './assets/food-drinks.webp'
     },
     {
         id: 'body-and-health',
@@ -218,7 +220,7 @@ function syncIdiomQuestAudioUi() {
     }
 }
 
-/* PROGRESS SCREEN SVG HELPERS */
+/* PROGRESS SCREEN SVG & IMAGE HELPERS */
 function getCategoryIconSvg(iconType) {
     switch (iconType) {
         case 'paw':
@@ -255,12 +257,42 @@ function getCategoryIconSvg(iconType) {
     }
 }
 
+function renderCategoryIconContent(category) {
+    const fallbackSvg = getCategoryIconSvg(category.iconType);
+    if (!category.imageSrc) {
+        return fallbackSvg;
+    }
+
+    return `<img src="${category.imageSrc}" alt="${category.title}" loading="lazy">`;
+}
+
+function attachCategoryImageFallbacks(container, category) {
+    if (!category.imageSrc) return;
+    const imgEl = container.querySelector('.idiomquest-category-icon-wrap img');
+    if (!imgEl) return;
+
+    imgEl.addEventListener('error', () => {
+        const wrapEl = imgEl.parentElement;
+        if (wrapEl) {
+            wrapEl.innerHTML = getCategoryIconSvg(category.iconType);
+        }
+    }, { once: true });
+}
+
 function getLockIconSvg() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6.8-3a1.8 1.8 0 0 1 3.6 0v3h-3.6V7Zm2.7 9.4v1.8h-1.8v-1.8a1.4 1.4 0 1 1 1.8 0Z"/></svg>';
 }
 
-function getChevronUpSvg() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg>';
+function getArrowChevronSvg(expanded) {
+    const points = expanded ? '6 14 12 9 18 14' : '6 10 12 15 18 10';
+    return `<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="${points}"/></svg>`;
+}
+
+function getLevelImageSrc(levelNum) {
+    if (levelNum >= 1 && levelNum <= 50) {
+        return `./assets/level-${levelNum}.webp`;
+    }
+    return null;
 }
 
 function renderIdiomQuestProgressList() {
@@ -279,19 +311,22 @@ function renderIdiomQuestProgressList() {
         headerBtn.className = 'idiomquest-category-header';
         headerBtn.setAttribute('aria-expanded', String(category.expanded));
 
-        const statusBadgeHtml = category.expanded && category.unlocked
-            ? getChevronUpSvg()
+        const isArrow = Boolean(category.unlocked);
+        const statusBadgeHtml = isArrow
+            ? getArrowChevronSvg(category.expanded)
             : getLockIconSvg();
 
         headerBtn.innerHTML = `
-            <span class="idiomquest-category-icon-wrap">${getCategoryIconSvg(category.iconType)}</span>
+            <span class="idiomquest-category-icon-wrap">${renderCategoryIconContent(category)}</span>
             <span class="idiomquest-category-divider" aria-hidden="true"></span>
             <span class="idiomquest-category-meta">
                 <div class="idiomquest-category-title">${category.title}</div>
                 <div class="idiomquest-category-levels">${category.levelsLabel}</div>
             </span>
-            <span class="idiomquest-category-status" aria-hidden="true">${statusBadgeHtml}</span>
+            <span class="idiomquest-category-status${isArrow ? ' is-arrow-badge' : ''}" aria-hidden="true">${statusBadgeHtml}</span>
         `;
+
+        attachCategoryImageFallbacks(headerBtn, category);
 
         headerBtn.addEventListener('click', () => {
             category.expanded = !category.expanded;
@@ -306,10 +341,34 @@ function renderIdiomQuestProgressList() {
             const slotBtn = document.createElement('button');
             slotBtn.type = 'button';
             const isSlotUnlocked = category.unlocked && i === 0;
-            slotBtn.className = 'idiomquest-level-slot' + (isSlotUnlocked ? ' is-unlocked' : '');
-            slotBtn.innerHTML = isSlotUnlocked
-                ? `<span>${levelNum === 1 ? 'START' : levelNum}</span>`
-                : `${getLockIconSvg()}<span>${levelNum}</span>`;
+            const levelImgSrc = getLevelImageSrc(levelNum);
+
+            slotBtn.className = 'idiomquest-level-slot'
+                + (isSlotUnlocked ? ' is-unlocked' : '')
+                + (levelImgSrc ? ' has-photo' : '');
+
+            const labelText = isSlotUnlocked
+                ? (levelNum === 1 ? 'START' : String(levelNum))
+                : String(levelNum);
+
+            const lockOverlay = isSlotUnlocked ? '' : getLockIconSvg();
+            const photoMarkup = levelImgSrc
+                ? `<img src="${levelImgSrc}" alt="Level ${levelNum}" class="idiomquest-level-slot-img" loading="lazy"><span class="idiomquest-level-slot-scrim" aria-hidden="true"></span>`
+                : '';
+
+            slotBtn.innerHTML = `${photoMarkup}${lockOverlay}<span>${labelText}</span>`;
+
+            if (levelImgSrc) {
+                const imgEl = slotBtn.querySelector('.idiomquest-level-slot-img');
+                if (imgEl) {
+                    imgEl.addEventListener('error', () => {
+                        slotBtn.classList.remove('has-photo');
+                        imgEl.remove();
+                        const scrimEl = slotBtn.querySelector('.idiomquest-level-slot-scrim');
+                        if (scrimEl) scrimEl.remove();
+                    }, { once: true });
+                }
+            }
 
             slotBtn.addEventListener('click', () => {
                 console.log('idiomQuest: Progress slot clicked:', category.id, 'Level', levelNum);
