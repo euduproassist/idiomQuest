@@ -837,20 +837,92 @@
             pointer-events: none;
         }
 
+        /* PASSES CARD LAYOUT (MATCHING REFERENCE) */
         .idiomquest-store-card--pass {
             align-items: flex-start;
+            gap: 10px;
+            padding: 14px 12px;
         }
 
         .idiomquest-store-card--pass .idiomquest-store-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
             margin-top: 2px;
         }
 
         .idiomquest-store-card--pass .idiomquest-store-divider {
-            height: 68px;
+            height: 112px;
+            margin-top: 2px;
         }
 
-        .idiomquest-store-card--pass .idiomquest-store-buy-btn {
-            align-self: center;
+        .idiomquest-store-card--pass .idiomquest-store-meta {
+            gap: 5px;
+        }
+
+        .idiomquest-store-card--pass .idiomquest-store-title {
+            color: #0b2447;
+            font-size: clamp(1rem, 2.75vw, 1.18rem);
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .idiomquest-pass-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .idiomquest-pass-perks li {
+            color: #0f2c59;
+            font-size: clamp(0.76rem, 2vw, 0.88rem);
+            font-weight: 800;
+            line-height: 1.25;
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .idiomquest-pass-check {
+            color: #1677d2;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .idiomquest-pass-right {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+            align-self: stretch;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .idiomquest-pass-total-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1px;
+            text-align: right;
+        }
+
+        .idiomquest-pass-total-title {
+            color: #0b2447;
+            font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            line-height: 1.15;
+        }
+
+        .idiomquest-pass-total-line {
+            color: #0f2c59;
+            font-size: clamp(0.72rem, 1.9vw, 0.84rem);
+            font-weight: 800;
+            line-height: 1.22;
         }
 
         .idiomquest-store-icon-wrap {
@@ -918,37 +990,11 @@
             line-height: 1.25;
         }
 
-        .idiomquest-store-perks {
-            list-style: none;
-            margin-top: 4px;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .idiomquest-store-perks li {
-            color: #0750a0;
-            font-size: clamp(0.78rem, 2.05vw, 0.88rem);
-            font-weight: 800;
-            line-height: 1.25;
-            padding-left: 11px;
-            position: relative;
-        }
-
-        .idiomquest-store-perks li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: #168bea;
-            font-weight: 900;
-        }
-
         .idiomquest-store-buy-btn {
             position: relative;
             z-index: 1;
-            min-width: 84px;
-            padding: 8px 13px;
+            min-width: 82px;
+            padding: 8px 12px;
             border-radius: 999px;
             border: 2px solid #9ce2ff;
             background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
