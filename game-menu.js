@@ -152,7 +152,7 @@ const idiomQuestStoreSections = [
                 coins: 500,
                 price: 'R19.99',
                 iconType: 'coin',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/small.webp'
             },
             {
                 id: 'bronze-pack',
@@ -162,7 +162,7 @@ const idiomQuestStoreSections = [
                 coins: 1500,
                 price: 'R49.99',
                 iconType: 'coin',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/bronze.webp'
             },
             {
                 id: 'silver-pack',
@@ -172,7 +172,7 @@ const idiomQuestStoreSections = [
                 coins: 4000,
                 price: 'R99.99',
                 iconType: 'coin',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/silver.webp'
             },
             {
                 id: 'gold-pack',
@@ -182,7 +182,7 @@ const idiomQuestStoreSections = [
                 coins: 9000,
                 price: 'R199.99',
                 iconType: 'coin',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/gold.webp'
             },
             {
                 id: 'platinum-pack',
@@ -192,7 +192,7 @@ const idiomQuestStoreSections = [
                 coins: 23000,
                 price: 'R499.99',
                 iconType: 'coin',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/platinum.webp'
             },
             {
                 id: 'diamond-pack',
@@ -202,7 +202,7 @@ const idiomQuestStoreSections = [
                 coins: 45000,
                 price: 'R899.99',
                 iconType: 'diamond',
-                imageSrc: './assets/coin.webp'
+                imageSrc: './assets/diamond.webp'
             }
         ]
     },
