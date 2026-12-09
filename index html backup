@@ -1866,7 +1866,7 @@
             user-select: none;
         }
 
-        /* GAMEPLAY SCREEN (SPACIOUS LAYOUT + EXPANDED PUZZLE & ANSWER SLOTS + BANNER AD SLOT) */
+        /* GAMEPLAY SCREEN (SPACIOUS LAYOUT + FULL UNCROPPED PUZZLE & ANSWER SLOTS + BANNER AD SLOT) */
         .idiomquest-gameplay-layer {
             position: absolute;
             inset: 0;
@@ -1933,8 +1933,8 @@
 
         .idiomquest-puzzle-photo-frame {
             position: relative;
-            width: min(74vw, 270px);
-            aspect-ratio: 1 / 1;
+            width: min(86vw, 310px);
+            aspect-ratio: 3 / 2;
             border-radius: 22px;
             border: 1.5px solid #78c9f5;
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(225, 242, 255, 0.86));
@@ -1964,7 +1964,7 @@
             z-index: 1;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             border-radius: 16px;
             display: block;
         }
@@ -2159,7 +2159,7 @@
             .idiomquest-audio-orb { width: 76px; height: 76px; }
             .idiomquest-audio-row { gap: 28px; margin-bottom: 20px; }
             .idiomquest-settings-card { min-height: 60px; padding: 10px 16px; }
-            .idiomquest-puzzle-photo-frame { width: min(56vw, 185px); }
+            .idiomquest-puzzle-photo-frame { width: min(74vw, 240px); }
             .idiomquest-banner-ad-slot { height: 48px; }
         }
     </style>
