@@ -627,8 +627,8 @@ function renderLevelOneGameplay() {
                 const boxEl = document.createElement('span');
                 boxEl.className = 'idiomquest-answer-box';
                 if (compactBoxes) {
-                    boxEl.style.width = 'clamp(18px, 4.5vw, 25px)';
-                    boxEl.style.height = 'clamp(24px, 5.8vw, 32px)';
+                    boxEl.style.width = 'clamp(19px, 4.6vw, 26px)';
+                    boxEl.style.height = 'clamp(25px, 6vw, 33px)';
                 }
                 boxEl.setAttribute('aria-hidden', 'true');
                 wordGroupEl.appendChild(boxEl);
