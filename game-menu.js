@@ -533,7 +533,7 @@ function syncIdiomQuestAudioUi() {
     }
 }
 
-/* LEVEL 1 DATA & TRAY BUILDER (75% UNIQUE ANSWER LETTERS + 25% EXTRA LETTERS) */
+/* LEVEL 1 DATA & TRAY BUILDER (UNIQUE ANSWER LETTERS + EXTRA LETTERS) */
 function shuffleArray(list) {
     const copy = list.slice();
     for (let i = copy.length - 1; i > 0; i -= 1) {
