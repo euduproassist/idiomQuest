@@ -616,25 +616,29 @@ function renderLevelOneGameplay() {
     if (slotsContainer) {
         slotsContainer.innerHTML = '';
         const words = String(data.answer || 'LET THE CAT OUT OF THE BAG').trim().split(/\s+/);
-        const totalLetters = words.reduce((sum, w) => sum + w.length, 0);
-        const compactBoxes = totalLetters > 18;
+        const firstLineWords = words.slice(0, 3);
+        const secondLineWords = words.slice(3);
 
-        words.forEach((word) => {
-            const wordGroupEl = document.createElement('div');
-            wordGroupEl.className = 'idiomquest-word-group';
+        [firstLineWords, secondLineWords].forEach((lineWords) => {
+            if (lineWords.length === 0) return;
+            const lineEl = document.createElement('div');
+            lineEl.className = 'idiomquest-sentence-line';
 
-            for (let i = 0; i < word.length; i += 1) {
-                const boxEl = document.createElement('span');
-                boxEl.className = 'idiomquest-answer-box';
-                if (compactBoxes) {
-                    boxEl.style.width = 'clamp(19px, 4.6vw, 26px)';
-                    boxEl.style.height = 'clamp(25px, 6vw, 33px)';
+            lineWords.forEach((word) => {
+                const wordGroupEl = document.createElement('div');
+                wordGroupEl.className = 'idiomquest-word-group';
+
+                for (let i = 0; i < word.length; i += 1) {
+                    const boxEl = document.createElement('span');
+                    boxEl.className = 'idiomquest-answer-box';
+                    boxEl.setAttribute('aria-hidden', 'true');
+                    wordGroupEl.appendChild(boxEl);
                 }
-                boxEl.setAttribute('aria-hidden', 'true');
-                wordGroupEl.appendChild(boxEl);
-            }
 
-            slotsContainer.appendChild(wordGroupEl);
+                lineEl.appendChild(wordGroupEl);
+            });
+
+            slotsContainer.appendChild(lineEl);
         });
     }
 
