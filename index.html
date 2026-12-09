@@ -1979,36 +1979,50 @@
             padding: 0 2px;
         }
 
+        /* PHOTO 2 STYLE: SOFT FROST-SKY CAPSULE WITH CRISP WHITE RIM & SUBTLE SHADOW */
         .idiomquest-word-group {
             display: inline-flex;
             align-items: center;
             gap: 4px;
             padding: 4px 5px;
-            border-radius: 13px;
-            border: 1.5px solid rgba(205, 217, 229, 0.92);
-            background: linear-gradient(155deg, rgba(252, 253, 255, 0.88), rgba(226, 233, 240, 0.78));
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            background: linear-gradient(180deg, rgba(236, 246, 255, 0.92), rgba(209, 232, 252, 0.84));
             box-shadow:
-                0 3px 8px rgba(34, 52, 74, 0.12),
-                inset 0 1px 2px rgba(255, 255, 255, 0.95),
-                inset 0 -1px 2px rgba(155, 171, 189, 0.22);
+                0 4px 10px rgba(24, 68, 114, 0.16),
+                0 0 0 1px rgba(136, 194, 240, 0.42),
+                inset 0 1px 2px rgba(255, 255, 255, 0.98);
         }
 
+        /* PHOTO 2 STYLE: RECESSED SKY-BLUE GLASS LETTER TILE */
         .idiomquest-answer-box {
-            width: clamp(21px, 5.4vw, 29px);
-            height: clamp(27px, 6.8vw, 36px);
-            border-radius: 7px;
-            border: 1.5px solid rgba(188, 202, 216, 0.95);
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(232, 238, 244, 0.88));
+            position: relative;
+            width: clamp(22px, 5.6vw, 30px);
+            height: clamp(28px, 7vw, 37px);
+            border-radius: 8px;
+            border: 1px solid rgba(122, 184, 236, 0.82);
+            background: linear-gradient(180deg, rgba(214, 236, 255, 0.92) 0%, rgba(182, 218, 250, 0.86) 62%, rgba(203, 230, 253, 0.92) 100%);
             box-shadow:
-                0 1px 3px rgba(34, 52, 74, 0.08),
-                inset 0 1px 2px rgba(255, 255, 255, 0.98);
+                inset 0 2px 4px rgba(34, 96, 156, 0.24),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.85),
+                0 1px 0 rgba(255, 255, 255, 0.75);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #2b4563;
+            color: #074b96;
             font-size: clamp(0.85rem, 2.2vw, 1.05rem);
             font-weight: 900;
             line-height: 1;
+            overflow: hidden;
+        }
+
+        .idiomquest-answer-box::after {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border-radius: 7px;
+            border-top: 1px solid rgba(255, 255, 255, 0.65);
+            pointer-events: none;
         }
 
         .idiomquest-letter-tray {
@@ -2149,7 +2163,7 @@
             .idiomquest-play-btn { width: 58%; }
             .idiomquest-title-line--top { font-size: clamp(1.9rem, 7.6vw, 2.35rem); }
             .idiomquest-title-line--bottom { font-size: clamp(2rem, 8vw, 2.5rem); }
-            .idiomquest-answer-box { width: 18px; height: 24px; }
+            .idiomquest-answer-box { width: 19px; height: 25px; }
         }
 
         @media (max-height: 650px) {
