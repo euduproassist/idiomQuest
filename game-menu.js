@@ -598,6 +598,47 @@ async function loadLevelOneFromJson() {
     }
 }
 
+function fitWordsToTrayWidth(words, trayEl) {
+    const rows = [];
+    if (!words.length) return rows;
+
+    const trayWidth = trayEl && trayEl.clientWidth > 0 ? trayEl.clientWidth : 340;
+    const isNarrow = window.innerWidth <= 360;
+    const boxWidth = isNarrow ? 20 : Math.min(31, Math.max(23, window.innerWidth * 0.058));
+    const letterGap = 3;
+    const wordGap = 10;
+
+    const measureWordWidth = (word) => {
+        if (!word.length) return 0;
+        return word.length * boxWidth + Math.max(0, word.length - 1) * letterGap;
+    };
+
+    let currentRow = [];
+    let currentRowWidth = 0;
+
+    words.forEach((word) => {
+        const wWidth = measureWordWidth(word);
+        const nextWidth = currentRow.length === 0
+            ? wWidth
+            : currentRowWidth + wordGap + wWidth;
+
+        if (currentRow.length > 0 && nextWidth > trayWidth) {
+            rows.push(currentRow);
+            currentRow = [word];
+            currentRowWidth = wWidth;
+        } else {
+            currentRow.push(word);
+            currentRowWidth = nextWidth;
+        }
+    });
+
+    if (currentRow.length > 0) {
+        rows.push(currentRow);
+    }
+
+    return rows;
+}
+
 function renderLevelOneGameplay() {
     const data = idiomQuestLevelOneData || {
         id: 1,
@@ -612,15 +653,28 @@ function renderLevelOneGameplay() {
         photoImgEl.src = data.image;
     }
 
+    const trayEl = document.getElementById('idiomQuestLetterTray');
+    if (trayEl) {
+        trayEl.innerHTML = '';
+        const trayLetters = buildLevelOneTrayLetters(data.answer, data.extraLetters);
+
+        trayLetters.forEach((letter) => {
+            const tileBtn = document.createElement('button');
+            tileBtn.type = 'button';
+            tileBtn.className = 'idiomquest-letter-tile';
+            tileBtn.textContent = letter;
+            tileBtn.setAttribute('aria-label', `Letter ${letter}`);
+            trayEl.appendChild(tileBtn);
+        });
+    }
+
     const slotsContainer = document.getElementById('idiomQuestSentenceSlots');
     if (slotsContainer) {
         slotsContainer.innerHTML = '';
         const words = String(data.answer || 'LET THE CAT OUT OF THE BAG').trim().split(/\s+/);
-        const firstLineWords = words.slice(0, 3);
-        const secondLineWords = words.slice(3);
+        const lines = fitWordsToTrayWidth(words, trayEl);
 
-        [firstLineWords, secondLineWords].forEach((lineWords) => {
-            if (lineWords.length === 0) return;
+        lines.forEach((lineWords) => {
             const lineEl = document.createElement('div');
             lineEl.className = 'idiomquest-sentence-line';
 
@@ -639,21 +693,6 @@ function renderLevelOneGameplay() {
             });
 
             slotsContainer.appendChild(lineEl);
-        });
-    }
-
-    const trayEl = document.getElementById('idiomQuestLetterTray');
-    if (trayEl) {
-        trayEl.innerHTML = '';
-        const trayLetters = buildLevelOneTrayLetters(data.answer, data.extraLetters);
-
-        trayLetters.forEach((letter) => {
-            const tileBtn = document.createElement('button');
-            tileBtn.type = 'button';
-            tileBtn.className = 'idiomquest-letter-tile';
-            tileBtn.textContent = letter;
-            tileBtn.setAttribute('aria-label', `Letter ${letter}`);
-            trayEl.appendChild(tileBtn);
         });
     }
 }
@@ -1369,7 +1408,6 @@ function openIdiomQuestGameplayScreen(sourceScreen = 'home') {
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     updateIdiomQuestCoins();
-    renderLevelOneGameplay();
 
     if (homeLayer) homeLayer.classList.remove('is-active');
     if (settingsLayer) settingsLayer.classList.remove('is-active');
@@ -1378,6 +1416,10 @@ function openIdiomQuestGameplayScreen(sourceScreen = 'home') {
     if (rewardsLayer) rewardsLayer.classList.remove('is-active');
     if (bgImg) bgImg.classList.add('is-active');
     if (gameplayLayer) gameplayLayer.classList.add('is-active');
+
+    requestAnimationFrame(() => {
+        renderLevelOneGameplay();
+    });
 }
 
 function returnFromGameplayScreen() {
@@ -1393,9 +1435,9 @@ function openIdiomQuestStoreScreen() {
     const homeLayer = document.getElementById('idiomQuestHomeLayer');
     const settingsLayer = document.getElementById('idiomQuestSettingsLayer');
     const progressLayer = document.getElementById('idiomQuestProgressLayer');
+    const storeLayer = document.getElementById('idiomQuestStoreLayer');
     const rewardsLayer = document.getElementById('idiomQuestRewardsLayer');
     const gameplayLayer = document.getElementById('idiomQuestGameplayLayer');
-    const storeLayer = document.getElementById('idiomQuestStoreLayer');
     const bgImg = document.getElementById('idiomQuestBgImg');
 
     updateIdiomQuestCoins();
@@ -1613,4 +1655,10 @@ window.addEventListener('load', async () => {
 /* ORIENTATION CHANGE */
 window.addEventListener('orientationchange', () => {
     lockIdiomQuestPortrait();
+});
+
+window.addEventListener('resize', () => {
+    if (document.getElementById('idiomQuestGameplayLayer')?.classList.contains('is-active')) {
+        renderLevelOneGameplay();
+    }
 });
