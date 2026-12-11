@@ -1972,22 +1972,26 @@
         .idiomquest-sentence-line {
             width: 100%;
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .idiomquest-sentence-line.is-single-word {
             justify-content: center;
-            column-gap: 10px;
-            row-gap: 7px;
         }
 
         .idiomquest-word-group {
             display: inline-flex;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
+            flex-shrink: 0;
         }
 
         .idiomquest-answer-box {
-            width: clamp(23px, 5.8vw, 31px);
-            height: clamp(29px, 7.2vw, 38px);
+            width: var(--box-w, clamp(21px, 5.4vw, 28px));
+            height: var(--box-h, clamp(28px, 6.8vw, 36px));
             border-radius: 7px;
             border: 1.5px solid rgba(255, 255, 255, 0.95);
             background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(204, 233, 255, 0.86));
@@ -1998,9 +2002,10 @@
             align-items: center;
             justify-content: center;
             color: #0750a0;
-            font-size: clamp(0.88rem, 2.3vw, 1.06rem);
+            font-size: clamp(0.84rem, 2.15vw, 1rem);
             font-weight: 900;
             line-height: 1;
+            flex-shrink: 0;
         }
 
         /* LETTER TRAY CARD (NO SURROUNDING FRAME AROUND ANSWER BOXES) */
@@ -2143,7 +2148,6 @@
             .idiomquest-play-btn { width: 58%; }
             .idiomquest-title-line--top { font-size: clamp(1.9rem, 7.6vw, 2.35rem); }
             .idiomquest-title-line--bottom { font-size: clamp(2rem, 8vw, 2.5rem); }
-            .idiomquest-answer-box { width: 20px; height: 26px; }
         }
 
         @media (max-height: 650px) {
