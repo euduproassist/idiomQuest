@@ -1866,7 +1866,7 @@
             user-select: none;
         }
 
-        /* GAMEPLAY SCREEN (UPDATED CLUE CARD, EMPTY WORD BOXES & BOTTOM ACTION BUTTONS TO MATCH PHOTO 2) */
+        /* GAMEPLAY SCREEN */
         .idiomquest-gameplay-layer {
             position: absolute;
             inset: 0;
@@ -1931,7 +1931,7 @@
             gap: 10px;
         }
 
-        /* PHOTO 2: FROSTED WHITE-BLUE PICTURE CARD WITH GLOWING ICY RIM & INNER BEVEL */
+        /* FROSTED WHITE-BLUE PICTURE CARD WITH GLOWING ICY RIM & INNER BEVEL */
         .idiomquest-puzzle-photo-frame {
             position: relative;
             width: min(85vw, 326px);
@@ -1987,24 +1987,15 @@
             box-shadow: 0 2px 6px rgba(12, 54, 102, 0.16);
         }
 
-        /* PHOTO 2: EMPTY WORD GROUPS — ALIGNED START, SMALLER BOXES, NATURAL WRAPPING IF TOO LONG */
+        /* FULL-WIDTH WRAPPING WORD GROUPS ALIGNED TO THE RANDOM LETTERS CARD */
         .idiomquest-sentence-slots {
-            width: 100%;
-            max-width: 392px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
-            padding: 0 4px;
-        }
-
-        .idiomquest-sentence-line {
             width: 100%;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
+            align-content: flex-start;
             justify-content: flex-start;
-            gap: 7px;
+            gap: 8px 6px;
         }
 
         .idiomquest-word-group {
@@ -2020,6 +2011,7 @@
                 0 0 0 1.5px rgba(132, 198, 245, 0.72),
                 0 4px 10px rgba(24, 78, 134, 0.20),
                 inset 0 1.5px 3px rgba(255, 255, 255, 0.96);
+            flex-shrink: 0;
         }
 
         .idiomquest-word-group::after {
@@ -2110,7 +2102,7 @@
             cursor: default;
         }
 
-        /* PHOTO 2: GLOSSY BLUE PILL ACTION BUTTONS WITH LIGHT-BLUE HALO & COIN BADGES */
+        /* GLOSSY BLUE PILL ACTION BUTTONS WITH LIGHT-BLUE HALO & COIN BADGES */
         .idiomquest-gameplay-actions {
             width: 100%;
             max-width: 392px;
