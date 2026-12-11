@@ -1866,7 +1866,7 @@
             user-select: none;
         }
 
-        /* GAMEPLAY SCREEN */
+        /* GAMEPLAY SCREEN (SPACIOUS LAYOUT + FULL UNCROPPED PUZZLE & ANSWER SLOTS + BANNER AD SLOT) */
         .idiomquest-gameplay-layer {
             position: absolute;
             inset: 0;
@@ -1931,21 +1931,18 @@
             gap: 10px;
         }
 
-        /* FROSTED WHITE-BLUE PICTURE CARD WITH GLOWING ICY RIM & INNER BEVEL */
         .idiomquest-puzzle-photo-frame {
             position: relative;
-            width: min(85vw, 326px);
-            aspect-ratio: 4 / 2.75;
+            width: min(86vw, 310px);
+            aspect-ratio: 3 / 2;
             border-radius: 22px;
-            border: 3px solid rgba(255, 255, 255, 0.96);
-            background: linear-gradient(155deg, rgba(240, 249, 255, 0.94), rgba(196, 229, 255, 0.84));
+            border: 1.5px solid #78c9f5;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(225, 242, 255, 0.86));
             box-shadow:
-                0 0 0 2.5px rgba(132, 206, 255, 0.85),
-                0 10px 22px rgba(15, 68, 124, 0.24),
-                0 0 18px rgba(145, 215, 255, 0.52),
-                inset 0 2px 5px rgba(255, 255, 255, 0.96),
-                inset 0 -3px 6px rgba(114, 178, 228, 0.34);
-            padding: 7px;
+                0 5px 12px rgba(14, 75, 132, 0.16),
+                inset 0 2px 4px rgba(255, 255, 255, 0.95),
+                inset 0 -2px 4px rgba(100, 174, 224, 0.18);
+            padding: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1953,27 +1950,13 @@
             flex-shrink: 0;
         }
 
-        .idiomquest-puzzle-photo-frame::before {
-            content: "";
-            position: absolute;
-            inset: 4px;
-            border-radius: 17px;
-            border: 1.5px solid rgba(154, 214, 255, 0.72);
-            pointer-events: none;
-            z-index: 2;
-        }
-
         .idiomquest-puzzle-photo-frame::after {
             content: "";
             position: absolute;
-            top: 0;
-            left: 8%;
-            width: 84%;
-            height: 36%;
-            border-radius: 0 0 50% 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+            inset: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 19px;
             pointer-events: none;
-            z-index: 3;
         }
 
         .idiomquest-puzzle-photo-img {
@@ -1981,58 +1964,48 @@
             z-index: 1;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            border-radius: 15px;
+            object-fit: contain;
+            border-radius: 16px;
             display: block;
-            box-shadow: 0 2px 6px rgba(12, 54, 102, 0.16);
         }
 
-        /* FULL-WIDTH WRAPPING WORD GROUPS ALIGNED TO THE RANDOM LETTERS CARD */
         .idiomquest-sentence-slots {
             width: 100%;
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 0 2px;
+        }
+
+        .idiomquest-sentence-line {
+            display: flex;
             flex-wrap: wrap;
             align-items: center;
-            align-content: flex-start;
-            justify-content: flex-start;
-            gap: 8px 6px;
+            justify-content: center;
+            gap: 8px;
         }
 
         .idiomquest-word-group {
-            position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 2px;
-            padding: 3px;
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.46);
-            border: 1px solid rgba(255, 255, 255, 0.72);
-            box-shadow:
-                0 2px 6px rgba(24, 58, 96, 0.10),
-                inset 0 1px 2px rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            flex-shrink: 0;
+            gap: 3px;
         }
 
         .idiomquest-answer-box {
-            position: relative;
-            z-index: 1;
-            width: clamp(20px, 5vw, 25px);
-            height: clamp(25px, 6.2vw, 31px);
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            background: rgba(255, 255, 255, 0.56);
+            width: clamp(24px, 6.2vw, 32px);
+            height: clamp(30px, 7.6vw, 40px);
+            border-radius: 7px;
+            border: 1.5px solid #78c9f5;
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(214, 237, 255, 0.85));
             box-shadow:
-                0 1px 2px rgba(20, 56, 96, 0.08),
-                inset 0 1px 1.5px rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+                0 2px 5px rgba(14, 75, 132, 0.12),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: #0750a0;
-            font-size: clamp(0.8rem, 2.1vw, 0.98rem);
+            font-size: clamp(0.9rem, 2.4vw, 1.1rem);
             font-weight: 900;
             line-height: 1;
         }
@@ -2083,13 +2056,12 @@
             cursor: default;
         }
 
-        /* GLOSSY BLUE PILL ACTION BUTTONS WITH LIGHT-BLUE HALO & COIN BADGES */
         .idiomquest-gameplay-actions {
             width: 100%;
-            max-width: 392px;
+            max-width: 420px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 6px;
             flex-shrink: 0;
             z-index: 2;
@@ -2097,26 +2069,24 @@
 
         .idiomquest-gameplay-tool-btn {
             position: relative;
-            height: clamp(44px, 5.8vw, 52px);
+            height: clamp(40px, 5.2vw, 46px);
             border-radius: 999px;
-            border: 2px solid #b5e8ff;
-            background: linear-gradient(180deg, #5cc7ff 0%, #1791ee 24%, #0972d6 58%, #0547a8 100%);
+            border: 2px solid #9ce2ff;
+            background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
             color: #ffffff;
             font-family: inherit;
-            font-size: clamp(0.95rem, 2.5vw, 1.12rem);
+            font-size: clamp(0.84rem, 2.2vw, 0.98rem);
             font-weight: 900;
             letter-spacing: 0.03em;
-            padding: 0 14px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             box-shadow:
-                0 0 0 2px rgba(126, 206, 255, 0.65),
-                0 7px 15px rgba(8, 56, 114, 0.34),
-                0 0 14px rgba(118, 212, 255, 0.65),
-                inset 0 2.5px 4px rgba(255, 255, 255, 0.78),
-                inset 0 -4px 7px rgba(2, 30, 92, 0.42);
+                0 5px 11px rgba(11, 66, 125, 0.24),
+                0 0 6px rgba(105, 210, 255, 0.65),
+                inset 0 2px 3px rgba(255, 255, 255, 0.72),
+                inset 0 -3px 6px rgba(0, 34, 105, 0.30);
             cursor: default;
             overflow: hidden;
         }
@@ -2126,49 +2096,35 @@
             position: absolute;
             inset: 3px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.48);
-            pointer-events: none;
-        }
-
-        .idiomquest-gameplay-tool-btn::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 10%;
-            width: 80%;
-            height: 46%;
-            border-radius: 0 0 50% 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.42);
             pointer-events: none;
         }
 
         .idiomquest-gameplay-tool-btn svg {
             position: relative;
             z-index: 1;
-            width: 19px;
-            height: 19px;
+            width: 17px;
+            height: 17px;
             fill: #ffffff;
             flex-shrink: 0;
-            filter: drop-shadow(0 1px 2px rgba(0, 32, 84, 0.32));
+            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.22));
         }
 
         .idiomquest-gameplay-tool-btn span {
             position: relative;
             z-index: 1;
-            text-shadow: 0 2px 3px rgba(0, 32, 84, 0.34);
+            text-shadow: 0 1px 2px rgba(0, 35, 90, 0.22);
         }
 
         .idiomquest-gameplay-tool-coin {
             position: relative;
             z-index: 1;
-            width: 22px;
-            height: 22px;
+            width: 18px;
+            height: 18px;
             object-fit: contain;
             display: block;
             flex-shrink: 0;
-            border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(92, 54, 0, 0.35);
-            filter: drop-shadow(0 2px 3px rgba(102, 65, 0, 0.32));
+            filter: drop-shadow(0 2px 3px rgba(102, 65, 0, 0.28));
         }
 
         /* RESERVED BOTTOM BANNER AD SLOT */
@@ -2192,7 +2148,7 @@
             .idiomquest-play-btn { width: 58%; }
             .idiomquest-title-line--top { font-size: clamp(1.9rem, 7.6vw, 2.35rem); }
             .idiomquest-title-line--bottom { font-size: clamp(2rem, 8vw, 2.5rem); }
-            .idiomquest-answer-box { width: 18px; height: 23px; }
+            .idiomquest-answer-box { width: 21px; height: 27px; }
         }
 
         @media (max-height: 650px) {
