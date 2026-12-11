@@ -627,6 +627,7 @@ function renderLevelOneGameplay() {
             lineWords.forEach((word) => {
                 const wordGroupEl = document.createElement('div');
                 wordGroupEl.className = 'idiomquest-word-group';
+                wordGroupEl.setAttribute('aria-label', `Word with ${word.length} letters`);
 
                 for (let i = 0; i < word.length; i += 1) {
                     const boxEl = document.createElement('span');
