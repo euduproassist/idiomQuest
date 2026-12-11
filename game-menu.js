@@ -598,37 +598,45 @@ async function loadLevelOneFromJson() {
     }
 }
 
-function fitWordsToTrayWidth(words, trayEl) {
+function computeAnswerBoxSize(words, trayWidth) {
+    const isNarrow = window.innerWidth <= 360;
+    const defaultBoxW = isNarrow ? 18 : Math.min(26, Math.max(20, trayWidth * 0.062));
+    const letterGap = 2;
+    const minWordGap = 8;
+
+    const maxWordLen = words.reduce((max, w) => Math.max(max, w.length), 1);
+    const maxAllowedBoxW = Math.floor((trayWidth - Math.max(0, maxWordLen - 1) * letterGap) / maxWordLen);
+    const boxW = Math.max(14, Math.min(defaultBoxW, maxAllowedBoxW));
+    const boxH = Math.round(boxW * 1.26);
+
+    return { boxW, boxH, letterGap, minWordGap };
+}
+
+function packWordsIntoTrayLines(words, trayWidth, boxW, letterGap, minWordGap) {
     const rows = [];
     if (!words.length) return rows;
 
-    const trayWidth = trayEl && trayEl.clientWidth > 0 ? trayEl.clientWidth : 340;
-    const isNarrow = window.innerWidth <= 360;
-    const boxWidth = isNarrow ? 20 : Math.min(31, Math.max(23, window.innerWidth * 0.058));
-    const letterGap = 3;
-    const wordGap = 10;
-
-    const measureWordWidth = (word) => {
+    const wordWidth = (word) => {
         if (!word.length) return 0;
-        return word.length * boxWidth + Math.max(0, word.length - 1) * letterGap;
+        return word.length * boxW + Math.max(0, word.length - 1) * letterGap;
     };
 
     let currentRow = [];
-    let currentRowWidth = 0;
+    let currentWidth = 0;
 
     words.forEach((word) => {
-        const wWidth = measureWordWidth(word);
+        const w = wordWidth(word);
         const nextWidth = currentRow.length === 0
-            ? wWidth
-            : currentRowWidth + wordGap + wWidth;
+            ? w
+            : currentWidth + minWordGap + w;
 
         if (currentRow.length > 0 && nextWidth > trayWidth) {
             rows.push(currentRow);
             currentRow = [word];
-            currentRowWidth = wWidth;
+            currentWidth = w;
         } else {
             currentRow.push(word);
-            currentRowWidth = nextWidth;
+            currentWidth = nextWidth;
         }
     });
 
@@ -671,16 +679,36 @@ function renderLevelOneGameplay() {
     const slotsContainer = document.getElementById('idiomQuestSentenceSlots');
     if (slotsContainer) {
         slotsContainer.innerHTML = '';
-        const words = String(data.answer || 'LET THE CAT OUT OF THE BAG').trim().split(/\s+/);
-        const lines = fitWordsToTrayWidth(words, trayEl);
+        const trayWidth = trayEl && trayEl.clientWidth > 0
+            ? trayEl.clientWidth
+            : (slotsContainer.clientWidth || 340);
+
+        const words = String(data.answer || 'LET THE CAT OUT OF THE BAG')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+        const { boxW, boxH, letterGap, minWordGap } = computeAnswerBoxSize(words, trayWidth);
+        const lines = packWordsIntoTrayLines(words, trayWidth, boxW, letterGap, minWordGap);
 
         lines.forEach((lineWords) => {
             const lineEl = document.createElement('div');
-            lineEl.className = 'idiomquest-sentence-line';
+            lineEl.className = 'idiomquest-sentence-line' + (lineWords.length === 1 ? ' is-single-word' : '');
+            lineEl.style.setProperty('--box-w', `${boxW}px`);
+            lineEl.style.setProperty('--box-h', `${boxH}px`);
+
+            if (lineWords.length > 1) {
+                const totalBoxesWidth = lineWords.reduce((sum, w) => {
+                    return sum + w.length * boxW + Math.max(0, w.length - 1) * letterGap;
+                }, 0);
+                const evenGap = Math.max(minWordGap, (trayWidth - totalBoxesWidth) / (lineWords.length - 1));
+                lineEl.style.gap = `${evenGap}px`;
+            }
 
             lineWords.forEach((word) => {
                 const wordGroupEl = document.createElement('div');
                 wordGroupEl.className = 'idiomquest-word-group';
+                wordGroupEl.style.gap = `${letterGap}px`;
 
                 for (let i = 0; i < word.length; i += 1) {
                     const boxEl = document.createElement('span');
