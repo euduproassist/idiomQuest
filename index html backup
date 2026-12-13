@@ -1520,8 +1520,8 @@
         }
 
         .idiomquest-all-challenges-reward-item img {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             object-fit: contain;
             display: block;
         }
@@ -2067,7 +2067,7 @@
 
         .idiomquest-gameplay-tool-btn {
             position: relative;
-            height: clamp(40px, 5.2vw, 46px);
+            height: clamp(42px, 5.6vw, 48px);
             border-radius: 999px;
             border: 2px solid #9ce2ff;
             background: linear-gradient(160deg, #58c4ff 0%, #168bea 22%, #0870d4 55%, #0646a5 100%);
@@ -2098,14 +2098,15 @@
             pointer-events: none;
         }
 
-        .idiomquest-gameplay-tool-btn svg {
+        .idiomquest-gameplay-tool-icon {
             position: relative;
             z-index: 1;
-            width: 17px;
-            height: 17px;
-            fill: #ffffff;
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            display: block;
             flex-shrink: 0;
-            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.22));
+            filter: drop-shadow(0 1px 2px rgba(0, 35, 90, 0.28));
         }
 
         .idiomquest-gameplay-tool-btn span {
@@ -2403,17 +2404,13 @@
 
             <div class="idiomquest-gameplay-actions">
                 <button type="button" class="idiomquest-gameplay-tool-btn" id="idiomQuestHintBtn" aria-label="Hint costs 100 coins">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 18h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V18Zm3-15a6 6 0 0 0-3.6 10.8c.7.52 1.1 1.32 1.1 2.2h5c0-.88.4-1.68 1.1-2.2A6 6 0 0 0 12 3Z"/>
-                    </svg>
+                    <img src="./assets/hint.webp" alt="" class="idiomquest-gameplay-tool-icon" aria-hidden="true">
                     <span>100</span>
                     <img src="./assets/coin.webp" alt="" class="idiomquest-gameplay-tool-coin" aria-hidden="true">
                 </button>
 
                 <button type="button" class="idiomquest-gameplay-tool-btn" id="idiomQuestRevealBtn" aria-label="Reveal costs 200 coins">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m14.7 3.8 5.5 5.5-2.1 2.1-5.5-5.5 2.1-2.1Zm-3.5 3.5 5.5 5.5-8.4 8.4H2.8v-5.5l8.4-8.4Z"/>
-                    </svg>
+                    <img src="./assets/reveal.webp" alt="" class="idiomquest-gameplay-tool-icon" aria-hidden="true">
                     <span>200</span>
                     <img src="./assets/coin.webp" alt="" class="idiomquest-gameplay-tool-coin" aria-hidden="true">
                 </button>
