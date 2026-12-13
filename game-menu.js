@@ -599,7 +599,7 @@ async function loadLevelOneFromJson() {
 }
 
 function getBackspaceIconSvg() {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9.5a1.5 1.5 0 0 0-1.15.54L3 12l5.35 6.46A1.5 1.5 0 0 0 9.5 19H21a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 21 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="12.5" y1="9.5" x2="17.5" y2="14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="17.5" y1="9.5" x2="12.5" y2="14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 36 28" aria-hidden="true"><path d="M12.5 5.5H31a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H12.5L4.8 15.2a1.8 1.8 0 0 1 0-2.4L12.5 5.5Z" fill="currentColor"/><line x1="17.5" y1="10.8" x2="23.5" y2="17.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><line x1="23.5" y1="10.8" x2="17.5" y2="17.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>';
 }
 
 function renderLevelOneGameplay() {
