@@ -866,12 +866,12 @@ function renderIdiomQuestRewardsList() {
                     </span>
                     <span class="idiomquest-all-challenges-sep" aria-hidden="true">|</span>
                     <span class="idiomquest-all-challenges-reward-item">
-                        <img src="./assets/hint.webp" alt="" aria-hidden="true">
+                        <img src="./assets/hint.webp" alt="" class="idiomquest-rewards-tool-icon" aria-hidden="true">
                         <span>${IDIOM_QUEST_ALL_CHALLENGES_REWARD.hints}</span>
                     </span>
                     <span class="idiomquest-all-challenges-sep" aria-hidden="true">|</span>
                     <span class="idiomquest-all-challenges-reward-item">
-                        <img src="./assets/reveal.webp" alt="" aria-hidden="true">
+                        <img src="./assets/reveal.webp" alt="" class="idiomquest-rewards-tool-icon" aria-hidden="true">
                         <span>${IDIOM_QUEST_ALL_CHALLENGES_REWARD.reveals}</span>
                     </span>
                 </div>
