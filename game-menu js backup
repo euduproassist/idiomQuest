@@ -598,6 +598,10 @@ async function loadLevelOneFromJson() {
     }
 }
 
+function getBackspaceIconSvg() {
+    return '<svg viewBox="0 0 36 28" aria-hidden="true"><path d="M12.5 5.5H31a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H12.5L4.8 15.2a1.8 1.8 0 0 1 0-2.4L12.5 5.5Z" fill="currentColor"/><line x1="17.5" y1="10.8" x2="23.5" y2="17.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><line x1="23.5" y1="10.8" x2="17.5" y2="17.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+}
+
 function renderLevelOneGameplay() {
     const data = idiomQuestLevelOneData || {
         id: 1,
@@ -646,6 +650,14 @@ function renderLevelOneGameplay() {
             tileBtn.setAttribute('aria-label', `Letter ${letter}`);
             trayEl.appendChild(tileBtn);
         });
+
+        const backspaceBtn = document.createElement('button');
+        backspaceBtn.type = 'button';
+        backspaceBtn.className = 'idiomquest-letter-tile idiomquest-letter-tile--backspace';
+        backspaceBtn.id = 'idiomQuestBackspaceBtn';
+        backspaceBtn.setAttribute('aria-label', 'Delete letter');
+        backspaceBtn.innerHTML = getBackspaceIconSvg();
+        trayEl.appendChild(backspaceBtn);
     }
 }
 
