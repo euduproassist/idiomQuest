@@ -417,6 +417,9 @@ function loadIdiomQuestState() {
         }
 
         const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Invalid saved state format');
+        }
         const savedRewards = parsed.rewards && typeof parsed.rewards === 'object' ? parsed.rewards : {};
 
         return {
@@ -586,15 +589,8 @@ async function loadLevelOneFromJson() {
         }
         idiomQuestLevelOneData = levelOne;
     } catch (error) {
-        console.warn('idiomQuest: Falling back to default Level 1 config.', error);
-        idiomQuestLevelOneData = {
-            id: 1,
-            category: 'animals',
-            image: './assets/level-1.webp',
-            answer: 'LET THE CAT OUT OF THE BAG',
-            extraLetters: ['M', 'P', 'S', 'N'],
-            rewardCoins: 25
-        };
+        console.error('idiomQuest: Failed to load level.json.', error);
+        idiomQuestLevelOneData = null;
     }
 }
 
@@ -603,13 +599,11 @@ function getBackspaceIconSvg() {
 }
 
 function renderLevelOneGameplay() {
-    const data = idiomQuestLevelOneData || {
-        id: 1,
-        image: './assets/level-1.webp',
-        answer: 'LET THE CAT OUT OF THE BAG',
-        extraLetters: ['M', 'P', 'S', 'N'],
-        rewardCoins: 25
-    };
+    const data = idiomQuestLevelOneData;
+    if (!data) {
+        console.warn('idiomQuest: Level data not loaded yet.');
+        return;
+    }
 
     const photoImgEl = document.getElementById('idiomQuestPuzzlePhotoImg');
     if (photoImgEl && data.image) {
@@ -619,7 +613,7 @@ function renderLevelOneGameplay() {
     const slotsContainer = document.getElementById('idiomQuestSentenceSlots');
     if (slotsContainer) {
         slotsContainer.innerHTML = '';
-        const words = String(data.answer || 'LET THE CAT OUT OF THE BAG').trim().split(/\s+/);
+        const words = String(data.answer || '').trim().split(/\s+/);
 
         words.forEach((word) => {
             if (!word) return;
